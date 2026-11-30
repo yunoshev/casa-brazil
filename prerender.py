@@ -53,9 +53,11 @@ from seo import (
     breadcrumbs,
     canonical_url,
     data_date,
+    page_fingerprint,
     prerender_date,
     route_file,
     sitemap_documents,
+    stable_page_dates,
     validate_page,
     validate_site_url,
 )
@@ -552,6 +554,26 @@ def write_retired_routes(
     return len(targets)
 
 
+#: The previous build's page fingerprints, published next to the sitemap.
+PAGE_DATES_FILE = "page-dates.json"
+
+
+def previous_page_dates(site: str, local: str | None = None) -> dict | None:
+    """The manifest of the build now live, or None when it cannot be read.
+
+    None makes this build a bootstrap: pages keep the dates the app derives
+    from lot events. Never fails the build.
+    """
+    try:
+        if local:
+            return cast(dict, json.loads(Path(local).read_text(encoding="utf-8")))
+        with urllib.request.urlopen(f"{site}/{PAGE_DATES_FILE}", timeout=30) as resp:
+            return cast(dict, json.loads(resp.read().decode("utf-8")))
+    except (OSError, ValueError, urllib.error.URLError) as exc:
+        print(f"  прошлые даты страниц недоступны ({exc}); беру даты из событий", flush=True)
+        return None
+
+
 def write_robots(out: Path, site: str) -> None:
     """Open to everything, including the crawlers that answer questions.
 
@@ -661,6 +683,7 @@ async def run(a, ws_url: str, tpl: str, out: Path) -> None:
             seen, written, t0 = set(queue), 0, time.time()
             emitted = {}
             route_dates = {}
+            fingerprints: dict[str, str] = {}
             inbound_routes: set[str] = set()
             lot_titles: dict[str, str] = {}
             lot_descriptions: dict[str, str] = {}
@@ -719,6 +742,7 @@ async def run(a, ws_url: str, tpl: str, out: Path) -> None:
                 emitted[path] = page.get("breadcrumbs", [])
                 if page.get("lastmod"):
                     route_dates[path] = page["lastmod"]
+                fingerprints[path] = page_fingerprint(page["body"])
                 written += 1
                 if written % 250 == 0:
                     rate = written / max(time.time() - t0, 1e-6)
@@ -787,6 +811,13 @@ async def run(a, ws_url: str, tpl: str, out: Path) -> None:
                     )
                     validate_page(html, path, a.site, emitted_urls=urls)
                     target.write_text(html)
+            route_dates, page_dates = stable_page_dates(
+                {p: h for p, h in fingerprints.items() if p in emitted},
+                previous_page_dates(a.site, a.previous_page_dates),
+                route_dates,
+                time.strftime("%Y-%m-%d", time.gmtime()),
+            )
+            (out / PAGE_DATES_FILE).write_text(json.dumps(page_dates, separators=(",", ":")))
             pages = write_sitemap(out, emitted, a.site, a.generated, route_dates=route_dates)
             moved = write_retired_routes(out, a.site, pages, load_retired_routes())
             print(f"  перенаправлений со старых адресов: {moved}", flush=True)
@@ -834,6 +865,10 @@ def main() -> None:
     )
     ap.add_argument("--port", type=int, default=9340)
     ap.add_argument("--limit", type=int, default=0, help="stop after N pages (a smoke run)")
+    ap.add_argument(
+        "--previous-page-dates",
+        help=f"local copy of the live {PAGE_DATES_FILE} (default: fetch it from --site)",
+    )
     a = ap.parse_args()
     try:
         a.site = (

@@ -641,6 +641,20 @@ function lotHistory(r) {
     }).join("") + '</ol>' : '<p>' + esc(t("archive.history.empty")) + '</p>') + '</section>';
 }
 
+/* A live lot shows its history only when there is one. Without events, an
+ * outcome or a first-seen day the section was ~60 words of the same
+ * disclaimers on every lot page (41-50% of two lots' text was shared,
+ * 30 Nov 2026), and Google skips pages that read alike. The archive page
+ * keeps the full section: there the missing outcome is the news. */
+function liveLotHistory(r) {
+  var lc = lifecycle(r);
+  var events = (Array.isArray(lc.history) ? lc.history : []).filter(function (event) {
+    return event && Object.prototype.hasOwnProperty.call(HISTORY_KEY, event.kind);
+  });
+  if (!events.length && !confirmedOutcome(r) && !archiveDate(lc.first_seen_at)) return "";
+  return lotHistory(r);
+}
+
 function screenHistoricalLot(r) {
   var key = areaOf(r);
   return '<div class="hero">' + back(key ? href("/a/" + encodeURIComponent(key)) : href(), key ? areaName(key) : city.nome) +
@@ -2654,7 +2668,7 @@ function screenLot(id) {
       (r[C.link] ? '<a class="cta" href="' + esc(r[C.link]) +
         '" target="_blank" rel="noopener" data-out="' + esc(r[C.src] || "lot") + '">' +
         t("lot.cta") + "</a>" : "") +
-    "</div>" + lotHistory(r) + sameStreetLots(r) + relatedLots(r) + footer();
+    "</div>" + liveLotHistory(r) + sameStreetLots(r) + relatedLots(r) + footer();
 }
 
 function fact(k, val) {
@@ -3186,7 +3200,10 @@ function lotLastmodForRow(r) {
     var valid = archiveDate(value), day = valid && valid.slice(0, 10);
     if (day && day <= dateReference) dates.push(day);
   }
-  [lc.first_seen_at, lc.last_seen_at, lc.last_checked_at, lc.missing_since,
+  // Only days the page changed: seen, left the list, archived, an event.
+  // last_seen_at / last_checked_at move on every import and say nothing new
+  // (30 Nov 2026: 5,966 of 7,720 sitemap lots claimed the last import day).
+  [lc.first_seen_at, lc.first_source_observed_at, lc.missing_since,
     lc.archived_at].forEach(remember);
   if (lc.outcome) remember(lc.outcome.observed_at);
   var savedAnalysis = documentReportFor(r[C.id]);

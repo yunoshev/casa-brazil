@@ -314,10 +314,14 @@ assert.match(ctx.screenLot('strong'), /lance inicial por m²/);
 assert.match(ctx.screenStreet('seo'), /Resumo do catálogo desta página/);
 assert.equal(ctx.headFor(ctx.href('/r/seo')).noindex, undefined);
 assert.equal(ctx.headFor(base + 'copacabana/').noindex, undefined);
-assert.equal(ctx.lotLastmod(strongPath), '2026-09-14');
-assert.equal(ctx.routeLastmod(ctx.href('/r/seo')), '2026-09-14');
-assert.equal(ctx.routeLastmod(base + 'copacabana/'), '2026-09-15');
-assert.equal(ctx.routeLastmod(base), '2026-09-15');
+// A lot's day is when its page changed (first seen 09-12), not the day an
+// import last saw or checked it (09-13, 09-14): those move without the page.
+assert.equal(ctx.lotLastmod(strongPath), '2026-09-12');
+assert.equal(ctx.routeLastmod(ctx.href('/r/seo')), '2026-09-12');
+// The district and city take their newest lot change (an archive on 09-14);
+// the lots seen again on 09-15 changed nothing on their pages.
+assert.equal(ctx.routeLastmod(base + 'copacabana/'), '2026-09-14');
+assert.equal(ctx.routeLastmod(base), '2026-09-14');
 
 // Separate Caixa units may have the same normalised address, type, area and
 // price. A bounded source-stated unit detail must survive into both the body

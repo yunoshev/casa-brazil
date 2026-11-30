@@ -241,3 +241,57 @@ def sitemap_documents(pages, site, when=None, *, route_dates=None, chunk_size=45
     )
     docs["sitemap.xml"] = f"{prefix}<sitemapindex {namespace}>{index}</sitemapindex>\n"
     return docs
+
+
+#: Observation days ("Na lista da Caixa em 2026-11-28", "última verificação")
+#: move on every import while the page says nothing new. They are blanked out
+#: before a page is fingerprinted, so only a real change (price, estimate,
+#: status, the lots a district lists) dates the page.
+_VOLATILE_DATE = re.compile(r"\d{4}-\d{2}-\d{2}(?:[T ][0-9:.]+Z?)?")
+
+
+def page_fingerprint(body):
+    """A short hash of a page body with observation dates blanked out."""
+    import hashlib
+
+    text = _VOLATILE_DATE.sub("", body)
+    text = re.sub(r"\s+", " ", text).strip()
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+PAGE_DATES_SCHEMA = "page-dates-v1"
+
+
+def stable_page_dates(fingerprints, previous, fallback, today):
+    """Date each page by the day its content last changed.
+
+    `previous` is the manifest of the last published build (None when it is
+    unknown: the first build keeps `fallback`, the dates the app derives from
+    lot events). A page whose fingerprint is unchanged keeps its old date; a
+    new or changed page is dated `today`. Returns (route_dates, manifest).
+
+    Google ignores lastmod on a site whose dates move without the page
+    changing; on 30 Nov 2026 5,966 of 7,720 lots claimed the last import day.
+    """
+    today = data_date(today, required=True)
+    old = {}
+    if isinstance(previous, dict) and previous.get("schema") == PAGE_DATES_SCHEMA:
+        old = previous.get("pages") or {}
+    bootstrap = not old
+    dates, pages = {}, {}
+    for path, fp in fingerprints.items():
+        entry = old.get(path) if isinstance(old.get(path), dict) else None
+        if entry and entry.get("h") == fp:
+            # Unchanged: keep its day, or keep it undated if it had none.
+            try:
+                day = data_date(entry.get("d"))
+            except ValueError:
+                day = None
+        elif bootstrap:
+            day = fallback.get(path)
+        else:
+            day = today
+        pages[path] = {"h": fp, "d": day}
+        if day:
+            dates[path] = day
+    return dates, {"schema": PAGE_DATES_SCHEMA, "pages": pages}
