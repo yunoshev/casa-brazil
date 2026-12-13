@@ -50,6 +50,7 @@ from public_config import (
 from release_check import validate_release_site_url
 from release_promotion import observed_partial_without_global_freshness
 from seo import (
+    PAGE_DATES_SCHEMA,
     breadcrumbs,
     canonical_url,
     data_date,
@@ -529,6 +530,37 @@ def retired_targets(retired: dict[str, list[str]], pages: dict[str, bool]) -> di
     return targets
 
 
+def vanished_routes(
+    previous: dict | None, pages: dict[str, bool], manual: dict[str, list[str]]
+) -> dict[str, list[str]]:
+    """Addresses the live build made that this build does not, with fallbacks.
+
+    Street pages come and go with their market data. The manual list in
+    retired-routes.json only knew the October ones, so by 13 Dec 2026 sixteen
+    street pages that had earned impressions in November answered 404 while
+    Google still held them as indexed. The live build's page-dates.json names
+    every page it made: one missing now redirects to its closest ancestor that
+    is still a page. The manifest carries these addresses forward ("retired")
+    until one is a page again.
+    """
+    if not isinstance(previous, dict) or previous.get("schema") != PAGE_DATES_SCHEMA:
+        return {}
+    known = set(previous.get("pages") or {}) | set(previous.get("retired") or [])
+    routes: dict[str, list[str]] = {}
+    for path in sorted(known):
+        if not isinstance(path, str) or path in pages or path in manual or path == "/":
+            continue
+        try:
+            if route_file(path) == "404.html":
+                continue
+        except ValueError:
+            continue
+        parts = path.strip("/").split("/")
+        ancestors = ["/" + "/".join(parts[:i]) + "/" for i in range(len(parts) - 1, 0, -1)]
+        routes[path] = ancestors + ["/"]
+    return routes
+
+
 def redirect_page(site: str, target: str) -> str:
     """A permanent redirect GitHub Pages can serve: an instant meta refresh,
     which Google reads as a 301, with the canonical on the target."""
@@ -562,16 +594,23 @@ def previous_page_dates(site: str, local: str | None = None) -> dict | None:
     """The manifest of the build now live, or None when it cannot be read.
 
     None makes this build a bootstrap: pages keep the dates the app derives
-    from lot events. Never fails the build.
+    from lot events, and the addresses retired automatically (its "retired"
+    list) answer 404 again. So a network hiccup gets two more attempts.
+    Never fails the build.
     """
-    try:
-        if local:
-            return cast(dict, json.loads(Path(local).read_text(encoding="utf-8")))
-        with urllib.request.urlopen(f"{site}/{PAGE_DATES_FILE}", timeout=30) as resp:
-            return cast(dict, json.loads(resp.read().decode("utf-8")))
-    except (OSError, ValueError, urllib.error.URLError) as exc:
-        print(f"  прошлые даты страниц недоступны ({exc}); беру даты из событий", flush=True)
-        return None
+    attempts = 1 if local else 3
+    for attempt in range(1, attempts + 1):
+        try:
+            if local:
+                return cast(dict, json.loads(Path(local).read_text(encoding="utf-8")))
+            with urllib.request.urlopen(f"{site}/{PAGE_DATES_FILE}", timeout=30) as resp:
+                return cast(dict, json.loads(resp.read().decode("utf-8")))
+        except (OSError, ValueError, urllib.error.URLError) as exc:
+            if attempt < attempts:
+                time.sleep(10)
+                continue
+            print(f"  прошлые даты страниц недоступны ({exc}); беру даты из событий", flush=True)
+    return None
 
 
 def write_robots(out: Path, site: str) -> None:
@@ -811,16 +850,24 @@ async def run(a, ws_url: str, tpl: str, out: Path) -> None:
                     )
                     validate_page(html, path, a.site, emitted_urls=urls)
                     target.write_text(html)
+            previous = previous_page_dates(a.site, a.previous_page_dates)
             route_dates, page_dates = stable_page_dates(
                 {p: h for p, h in fingerprints.items() if p in emitted},
-                previous_page_dates(a.site, a.previous_page_dates),
+                previous,
                 route_dates,
                 time.strftime("%Y-%m-%d", time.gmtime()),
             )
-            (out / PAGE_DATES_FILE).write_text(json.dumps(page_dates, separators=(",", ":")))
             pages = write_sitemap(out, emitted, a.site, a.generated, route_dates=route_dates)
-            moved = write_retired_routes(out, a.site, pages, load_retired_routes())
-            print(f"  перенаправлений со старых адресов: {moved}", flush=True)
+            manual = load_retired_routes()
+            # A smoke run (--limit) stops early: its missing pages did not vanish.
+            vanished = {} if a.limit else vanished_routes(previous, pages, manual)
+            page_dates["retired"] = sorted(vanished)
+            (out / PAGE_DATES_FILE).write_text(json.dumps(page_dates, separators=(",", ":")))
+            moved = write_retired_routes(out, a.site, pages, {**vanished, **manual})
+            print(
+                f"  перенаправлений со старых адресов: {moved} (из них исчезли с прошлой сборки: {len(vanished)})",
+                flush=True,
+            )
             write_robots(out, a.site)
             # IndexNow verifies key ownership through this root file (see indexnow.py).
             write_key_file(out)

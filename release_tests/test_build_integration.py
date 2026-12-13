@@ -45,6 +45,42 @@ class BuildIntegrationTest(unittest.TestCase):
         self.assertIn(f'rel="canonical" href="https://precodemartelo.com{district}"', html)
         self.assertIn('content="noindex"', html)
 
+    def test_page_missing_from_the_live_build_redirects_to_its_closest_ancestor(self):
+        street = "/leilao-de-imoveis/ce/fortaleza/rua/rua-suica/"
+        gone = "/leilao-de-imoveis/rj/rio-de-janeiro/rua/rua-paracuru/"
+        city = "/leilao-de-imoveis/ce/fortaleza/"
+        manual_street = "/leilao-de-imoveis/ce/fortaleza/rua/rua-tres/"
+        previous = {
+            "schema": "page-dates-v1",
+            "pages": {
+                "/": {"h": "a", "d": None},
+                "/404": {"h": "b", "d": None},
+                city: {"h": "c", "d": None},
+                street: {"h": "d", "d": None},
+                manual_street: {"h": "e", "d": None},
+            },
+            "retired": [gone],
+        }
+        pages = {"/": True, city: True, "/leilao-de-imoveis/rj/rio-de-janeiro/": True}
+        manual = {manual_street: [city]}
+        vanished = prerender.vanished_routes(previous, pages, manual)
+        # Home, the 404 page and manually retired streets are left alone.
+        self.assertEqual(sorted(vanished), [street, gone])
+        self.assertEqual(vanished[street][:2], ["/leilao-de-imoveis/ce/fortaleza/rua/", city])
+        self.assertEqual(vanished[street][-1], "/")
+        targets = prerender.retired_targets({**vanished, **manual}, pages)
+        self.assertEqual(targets[street], city)
+        self.assertEqual(targets[gone], "/leilao-de-imoveis/rj/rio-de-janeiro/")
+        # A page that is back stops being retired; an unknown manifest retires nothing.
+        self.assertNotIn(
+            street, prerender.vanished_routes(previous, {**pages, street: True}, manual)
+        )
+        self.assertEqual(prerender.vanished_routes(None, pages, manual), {})
+        self.assertEqual(
+            prerender.vanished_routes({"schema": "x", "pages": previous["pages"]}, pages, manual),
+            {},
+        )
+
     def test_retired_routes_file_names_valid_routes(self):
         routes = prerender.load_retired_routes()
         self.assertTrue(routes)

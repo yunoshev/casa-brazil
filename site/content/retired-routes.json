@@ -1,9 +1,12 @@
 {
  "schema": "retired-routes-v1",
- "note": "Addresses Google indexed that later builds stopped making. 54 street pages of mid-September 2026 (Search Console list of 14 Oct 2026) and 120 more Search Console reported as 404 on 24 Oct 2026: 118 street pages and 2 archive pages of São Gonçalo. Each names its replacements, closest first: the district of the lots on that street, those lots, the city (an archive page: the archive's first page). prerender.py redirects to the first one that is an indexable page of the build.",
+ "note": "Addresses Google indexed that later builds stopped making. 54 street pages of mid-September 2026 (Search Console list of 14 Oct 2026) and 120 more Search Console reported as 404 on 24 Oct 2026: 118 street pages and 2 archive pages of São Gonçalo. Each names its replacements, closest first: the district of the lots on that street, those lots, the city (an archive page: the archive's first page). prerender.py redirects to the first one that is an indexable page of the build. 16 more street pages with November impressions answered 404 on 13 Dec 2026 (they vanished before page-dates.json existed); a page that vanishes later is redirected automatically from the previous build's page-dates.json.",
  "routes": {
   "/leilao-de-imoveis/ce/fortaleza/rua/rua-c-sdo/": [
    "/leilao-de-imoveis/ce/fortaleza/paupina/",
+   "/leilao-de-imoveis/ce/fortaleza/"
+  ],
+  "/leilao-de-imoveis/ce/fortaleza/rua/rua-suica/": [
    "/leilao-de-imoveis/ce/fortaleza/"
   ],
   "/leilao-de-imoveis/ce/fortaleza/rua/rua-tres/": [
@@ -24,6 +27,9 @@
    "/leilao-de-imoveis/pe/recife/madalena/",
    "/leilao-de-imoveis/pe/recife/"
   ],
+  "/leilao-de-imoveis/pe/recife/rua/rua-oros/": [
+   "/leilao-de-imoveis/pe/recife/"
+  ],
   "/leilao-de-imoveis/pe/recife/rua/rua-pinto-junior/": [
    "/leilao-de-imoveis/pe/recife/"
   ],
@@ -41,6 +47,9 @@
    "/leilao-de-imoveis/rj/rio-de-janeiro/lote/apartamento-39m2-anchieta-0516a4940095b346/",
    "/leilao-de-imoveis/rj/rio-de-janeiro/lote/apartamento-41m2-anchieta-6b2213701afea052/",
    "/leilao-de-imoveis/rj/rio-de-janeiro/lote/apartamento-44m2-anchieta-9922ff4ca14ae4e2/",
+   "/leilao-de-imoveis/rj/rio-de-janeiro/"
+  ],
+  "/leilao-de-imoveis/rj/rio-de-janeiro/rua/avenida-nelson-cardoso/": [
    "/leilao-de-imoveis/rj/rio-de-janeiro/"
   ],
   "/leilao-de-imoveis/rj/rio-de-janeiro/rua/estrada-da-agua-branca/": [
@@ -190,6 +199,9 @@
    "/leilao-de-imoveis/rj/rio-de-janeiro/lote/apartamento-78m2-madureira-fc5bc1de3f104e36/",
    "/leilao-de-imoveis/rj/rio-de-janeiro/"
   ],
+  "/leilao-de-imoveis/rj/rio-de-janeiro/rua/rua-doutor-manuel-cotrim/": [
+   "/leilao-de-imoveis/rj/rio-de-janeiro/"
+  ],
   "/leilao-de-imoveis/rj/rio-de-janeiro/rua/rua-durval-de-morais/": [
    "/leilao-de-imoveis/rj/rio-de-janeiro/lote/casa-73m2-6d0d1e55ff59cfec/",
    "/leilao-de-imoveis/rj/rio-de-janeiro/"
@@ -278,6 +290,9 @@
   "/leilao-de-imoveis/rj/rio-de-janeiro/rua/rua-pacheco-da-rocha/": [
    "/leilao-de-imoveis/rj/rio-de-janeiro/bento-ribeiro/",
    "/leilao-de-imoveis/rj/rio-de-janeiro/lote/apartamento-100m2-bento-ribeiro-4e8442b156cf5c25/",
+   "/leilao-de-imoveis/rj/rio-de-janeiro/"
+  ],
+  "/leilao-de-imoveis/rj/rio-de-janeiro/rua/rua-paracuru/": [
    "/leilao-de-imoveis/rj/rio-de-janeiro/"
   ],
   "/leilao-de-imoveis/rj/rio-de-janeiro/rua/rua-pedro-alves/": [
@@ -481,6 +496,9 @@
   "/leilao-de-imoveis/rj/sao-goncalo/rua/rua-leitao-bandeira/": [
    "/leilao-de-imoveis/rj/sao-goncalo/"
   ],
+  "/leilao-de-imoveis/rj/sao-goncalo/rua/rua-mario-tinoco/": [
+   "/leilao-de-imoveis/rj/sao-goncalo/"
+  ],
   "/leilao-de-imoveis/rj/sao-goncalo/rua/rua-mauricio-rachid/": [
    "/leilao-de-imoveis/rj/sao-goncalo/colubande/",
    "/leilao-de-imoveis/rj/sao-goncalo/"
@@ -507,6 +525,9 @@
    "/leilao-de-imoveis/rj/sao-goncalo/lote/casa-59m2-monjolos-b471ce630ba31714/",
    "/leilao-de-imoveis/rj/sao-goncalo/"
   ],
+  "/leilao-de-imoveis/rj/sao-goncalo/rua/rua-vicente-cardoso/": [
+   "/leilao-de-imoveis/rj/sao-goncalo/"
+  ],
   "/leilao-de-imoveis/rj/sao-goncalo/rua/travessa-arlete/": [
    "/leilao-de-imoveis/rj/sao-goncalo/patronato/",
    "/leilao-de-imoveis/rj/sao-goncalo/lote/apartamento-84m2-patronato-0507b4ef834c8332/",
@@ -518,6 +539,9 @@
   ],
   "/leilao-de-imoveis/rj/sao-goncalo/rua/travessa-rangel/": [
    "/leilao-de-imoveis/rj/sao-goncalo/pita/",
+   "/leilao-de-imoveis/rj/sao-goncalo/"
+  ],
+  "/leilao-de-imoveis/rj/sao-goncalo/rua/travessa-souza-campos/": [
    "/leilao-de-imoveis/rj/sao-goncalo/"
   ],
   "/leilao-de-imoveis/sp/sao-paulo/rua/alameda-itu/": [
@@ -560,6 +584,9 @@
    "/leilao-de-imoveis/sp/sao-paulo/lote/casa-374m2-a0ea5528befbec74/",
    "/leilao-de-imoveis/sp/sao-paulo/"
   ],
+  "/leilao-de-imoveis/sp/sao-paulo/rua/avenida-mario-lopes-leao/": [
+   "/leilao-de-imoveis/sp/sao-paulo/"
+  ],
   "/leilao-de-imoveis/sp/sao-paulo/rua/avenida-nagib-farah-maluf/": [
    "/leilao-de-imoveis/sp/sao-paulo/guaianazes/",
    "/leilao-de-imoveis/sp/sao-paulo/conjunto-residencial-jose-bonifacio/",
@@ -580,6 +607,9 @@
   "/leilao-de-imoveis/sp/sao-paulo/rua/estrada-velha-de-itapecerica/": [
    "/leilao-de-imoveis/sp/sao-paulo/lote/apartamento-40m2-parque-esmeralda-b2ead112b1db7e8c/",
    "/leilao-de-imoveis/sp/sao-paulo/lote/apartamento-41m2-parque-esmeralda-ac16e71de8365b0b/",
+   "/leilao-de-imoveis/sp/sao-paulo/"
+  ],
+  "/leilao-de-imoveis/sp/sao-paulo/rua/praca-alexandre-fleming/": [
    "/leilao-de-imoveis/sp/sao-paulo/"
   ],
   "/leilao-de-imoveis/sp/sao-paulo/rua/rua-adelino-de-almeida-castilho/": [
@@ -707,10 +737,16 @@
    "/leilao-de-imoveis/sp/sao-paulo/lote/terreno-377m2-1ed51931ede4028c/",
    "/leilao-de-imoveis/sp/sao-paulo/"
   ],
+  "/leilao-de-imoveis/sp/sao-paulo/rua/rua-general-eldes-de-souza-guedes/": [
+   "/leilao-de-imoveis/sp/sao-paulo/"
+  ],
   "/leilao-de-imoveis/sp/sao-paulo/rua/rua-george-smith/": [
    "/leilao-de-imoveis/sp/sao-paulo/"
   ],
   "/leilao-de-imoveis/sp/sao-paulo/rua/rua-georgia/": [
+   "/leilao-de-imoveis/sp/sao-paulo/"
+  ],
+  "/leilao-de-imoveis/sp/sao-paulo/rua/rua-guerra-de-aguiar/": [
    "/leilao-de-imoveis/sp/sao-paulo/"
   ],
   "/leilao-de-imoveis/sp/sao-paulo/rua/rua-herbert-smith/": [
@@ -766,6 +802,12 @@
    "/leilao-de-imoveis/sp/sao-paulo/lote/casa-vila-alpina-fdfd731e1fe98819/",
    "/leilao-de-imoveis/sp/sao-paulo/"
   ],
+  "/leilao-de-imoveis/sp/sao-paulo/rua/rua-montesquieu/": [
+   "/leilao-de-imoveis/sp/sao-paulo/"
+  ],
+  "/leilao-de-imoveis/sp/sao-paulo/rua/rua-nora-ney/": [
+   "/leilao-de-imoveis/sp/sao-paulo/"
+  ],
   "/leilao-de-imoveis/sp/sao-paulo/rua/rua-norma-pieruccini-giannotti/": [
    "/leilao-de-imoveis/sp/sao-paulo/barra-funda/",
    "/leilao-de-imoveis/sp/sao-paulo/"
@@ -780,6 +822,9 @@
   "/leilao-de-imoveis/sp/sao-paulo/rua/rua-pedro-nicolau-bernardo/": [
    "/leilao-de-imoveis/sp/sao-paulo/"
   ],
+  "/leilao-de-imoveis/sp/sao-paulo/rua/rua-persia/": [
+   "/leilao-de-imoveis/sp/sao-paulo/"
+  ],
   "/leilao-de-imoveis/sp/sao-paulo/rua/rua-pexerica/": [
    "/leilao-de-imoveis/sp/sao-paulo/"
   ],
@@ -788,6 +833,9 @@
    "/leilao-de-imoveis/sp/sao-paulo/"
   ],
   "/leilao-de-imoveis/sp/sao-paulo/rua/rua-raio-de-jupiter/": [
+   "/leilao-de-imoveis/sp/sao-paulo/"
+  ],
+  "/leilao-de-imoveis/sp/sao-paulo/rua/rua-raul-traldi/": [
    "/leilao-de-imoveis/sp/sao-paulo/"
   ],
   "/leilao-de-imoveis/sp/sao-paulo/rua/rua-salvador-gianetti/": [
