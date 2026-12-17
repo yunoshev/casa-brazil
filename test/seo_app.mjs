@@ -157,6 +157,9 @@ const partialNoMarker = row({ id: 'partial-no-marker', src: 'caixa', tipo: 'apar
 const partialStale = row({ id: 'partial-stale', src: 'caixa', tipo: 'apartamento', bairro: 'COPACABANA',
   end: 'Rua Antiga, 2', area: 50, preco: 123000,
   link: 'https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=987654321' });
+const partialPrevious = row({ id: 'partial-previous', src: 'caixa', tipo: 'apartamento', bairro: 'COPACABANA',
+  end: 'Rua Anterior, 9', area: 50, preco: 123000,
+  link: 'https://venda-imoveis.caixa.gov.br/sistema/detalhe-imovel.asp?hdnimovel=192837465' });
 const strongTwin = row({ id: 'strong-twin', tipo: 'apartamento', bairro: 'COPACABANA', end: 'Rua Boa, 12',
   area: 50, preco: 125000, data: '2026-09-10', link: 'https://source.example/lots/strong-twin' });
 const expiredOld = row({ id: 'expired-old', tipo: 'casa', bairro: 'COPACABANA', end: 'Rua Vencida, 1',
@@ -167,7 +170,7 @@ const strongSame = row({ id: 'strong-same', tipo: 'apartamento', bairro: 'COPACA
   area: 50, preco: 127000, data: '2026-09-10', link: 'https://source.example/lots/strong-same' });
 const nowhere = row({ id: 'nowhere', tipo: 'casa', bairro: '', end: 'Rua Sem Bairro, 1',
   area: 70, preco: 223000, data: '2026-09-10', link: 'https://source.example/lots/nowhere' });
-city.rows.push(strong, weak, bare, reliable, reported, documented, seededOnly, partialCaixa, partialWrongSource, partialNoMarker, partialStale,
+city.rows.push(strong, weak, bare, reliable, reported, documented, seededOnly, partialCaixa, partialWrongSource, partialNoMarker, partialStale, partialPrevious,
   strongTwin, expiredOld, expiredRecent, strongSame, nowhere);
 city.lifecycle = {
   strong: { status: 'active', slug: 'strong', first_seen_at: '2026-09-12T10:00:00Z',
@@ -199,6 +202,9 @@ city.lifecycle = {
   'partial-stale': { status: 'unverified', slug: 'partial-stale', first_seen_at: null,
     positive_source_observed_at: '2026-09-11T10:00:00Z', last_seen_at: '2026-09-11T10:00:00Z',
     last_checked_at: '2026-09-11T10:00:00Z', missing_since: null, archived_at: null, history: [] },
+  'partial-previous': { status: 'unverified', slug: 'partial-previous', first_seen_at: null,
+    positive_source_observed_at: '2026-09-13T10:00:00Z', last_seen_at: '2026-09-13T10:00:00Z',
+    last_checked_at: '2026-09-13T10:00:00Z', missing_since: null, archived_at: null, history: [] },
 };
 window.__D__.market_reports = { reported: { schema: 'market-v1' } };
 window.__D__.saved_analyses = { documented: {} };
@@ -280,7 +286,14 @@ assert.equal(ctx.headFor(ctx.href('/l/partial-wrong-source')).noindex, true,
 assert.equal(ctx.headFor(ctx.href('/l/partial-no-marker')).noindex, true,
   'generic lifecycle dates cannot masquerade as a positive source observation');
 assert.equal(ctx.headFor(ctx.href('/l/partial-stale')).noindex, true,
-  'a lot missing from the newer list keeps its older stamp and drops out');
+  'a lot missing from the two newest lists keeps its older stamp and drops out');
+// A lot missing only from the newest list is often back in the next one
+// (38% of exits, Nov-Dec 2026): it stays in the index, without the banner.
+assert.equal(ctx.headFor(ctx.href('/l/partial-previous')).noindex, undefined,
+  'a lot of the list before the newest one stays indexable');
+assert.doesNotMatch(ctx.screenLot('partial-previous'), /Na lista da Caixa/,
+  'only the newest list puts its day on the page');
+assert.equal(ctx.newCaixaRows(city).some(r => r[0] === 'partial-previous'), false);
 // An unchanged list is not imported again: its lots stay in while it is the
 // newest list for the state, and drop out only when it is two weeks old.
 ctx.dateReference = '2026-09-25';

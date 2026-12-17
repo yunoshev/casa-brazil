@@ -181,47 +181,68 @@ function caixaDetailSource(r) {
  * is no longer evidence that its lots are on sale (Caixa publishes every few
  * days; the bot reports a source quiet for a week). */
 var CAIXA_LIST_MAX_AGE_DAYS = 14;
-var newestCaixaObservation = null;
-function newestCaixaObservationFor(uf) {
+/* A lot missing from the newest list of its state stays indexable while it
+ * is in the list before it. Lots leave a list and come back: of 6 750 exits
+ * in the 20 lists of 17 Nov - 17 Dec 2026, 2 575 (38%) returned in the next
+ * list. Without this grace each of them left the index and came back two days
+ * later. Only indexing uses the grace: the "Na lista da Caixa" banner, the
+ * new-lots block and the Caixa wording still need the newest list. */
+var CAIXA_LIST_GRACE_LISTS = 1;
+var caixaObservations = null;
+function caixaObservationsFor(uf) {
   // One import stamps every lot of a state's list with the same instant, so
-  // the newest stamp among a state's lots is the list the site shows for it.
-  if (!newestCaixaObservation) {
-    newestCaixaObservation = {};
+  // the newest stamp among a state's lots is the list the site shows for it,
+  // and the next distinct stamp is the list before it.
+  if (!caixaObservations) {
+    var seen = {};
     (D.cities || []).forEach(function (c) {
       var key = String(c.uf || "").toLowerCase(), entries = c.lifecycle || {};
       Object.keys(entries).forEach(function (id) {
         var observed = archiveDate((entries[id] || {}).positive_source_observed_at);
-        if (observed && (!newestCaixaObservation[key] || observed > newestCaixaObservation[key])) {
-          newestCaixaObservation[key] = observed;
-        }
+        if (observed) (seen[key] = seen[key] || {})[observed] = true;
       });
     });
+    caixaObservations = {};
+    Object.keys(seen).forEach(function (key) {
+      caixaObservations[key] = Object.keys(seen[key]).sort().reverse().slice(0, 1 + CAIXA_LIST_GRACE_LISTS);
+    });
   }
-  return newestCaixaObservation[String(uf || "").toLowerCase()] || null;
+  return caixaObservations[String(uf || "").toLowerCase()] || [];
 }
-function observedPartialCaixaPresence(r, c) {
+function newestCaixaObservationFor(uf) {
+  return caixaObservationsFor(uf)[0] || null;
+}
+function caixaListStamp(r, c) {
   /* A partial capture can prove that its direct source row was present, but
    * cannot prove whether an omitted row is unavailable. The exporter writes
    * this marker for every row a list import sees, so it is deliberately
    * distinct from last_seen_at and does not promote the status to active.
-   * A lot counts while it is in the newest list the site shows for its state:
-   * one missing from a newer list keeps an older stamp and stops counting.
    * An unchanged list is not imported again, so the stamp's age alone says
    * nothing (a three-day expiry took live lots out of the index between
-   * lists, Oct 2026). */
+   * lists, Oct 2026); a list two weeks without a newer one stops counting. */
   c = c || city;
   var lc = lifecycle(r, c), observed = archiveDate(lc.positive_source_observed_at);
   if (lotStatus(r, c) !== "unverified" || !observed || !caixaDetailSource(r) ||
       lc.first_seen_at !== null || lc.missing_since !== null || lc.archived_at !== null ||
       lc.last_seen_at !== observed || lc.last_checked_at !== observed ||
-      !Array.isArray(lc.history) || lc.history.length) return false;
-  if (observed !== newestCaixaObservationFor(c.uf)) return false;
+      !Array.isArray(lc.history) || lc.history.length) return null;
   var observedDay = observed.slice(0, 10);
   var observedAt = Date.parse(observedDay + "T00:00:00Z");
   var referenceAt = Date.parse(dateReference + "T00:00:00Z");
   // The renderer has a UTC day, not a trusted wall-clock.
   return !isNaN(observedAt) && !isNaN(referenceAt) && observedDay <= dateReference &&
-    (referenceAt - observedAt) <= CAIXA_LIST_MAX_AGE_DAYS * 24 * 60 * 60 * 1000;
+    (referenceAt - observedAt) <= CAIXA_LIST_MAX_AGE_DAYS * 24 * 60 * 60 * 1000 ? observed : null;
+}
+function observedPartialCaixaPresence(r, c) {
+  // In the newest list the site shows for the lot's state: one missing from
+  // a newer list keeps an older stamp and stops counting.
+  var observed = caixaListStamp(r, c);
+  return !!observed && observed === newestCaixaObservationFor((c || city).uf);
+}
+function recentCaixaListPresence(r, c) {
+  // In the newest list or the one before it (CAIXA_LIST_GRACE_LISTS).
+  var observed = caixaListStamp(r, c);
+  return !!observed && caixaObservationsFor((c || city).uf).indexOf(observed) >= 0;
 }
 /* A lot of the newest Caixa list that our imports first saw in the week
  * before it. A week, not "this list only": Caixa's new lots come in bursts
@@ -346,7 +367,7 @@ function lotSeoEligible(r) {
   // never nominate an arbitrary sibling as canonical for the rest.
   if (hasDuplicatePublicContent(r)) return false;
   var sourceObserved = lotStatus(r) === "active" && !!lifecycleDate(r);
-  var partialSourceObserved = observedPartialCaixaPresence(r);
+  var partialSourceObserved = recentCaixaListPresence(r);
   var evidence = reliable(r) || auctionDateEvidence(r) || sourceObserved || partialSourceObserved || !!confirmedOutcome(r) ||
     hasDocumentedHistory(r) || !!documentReportFor(r[C.id]) || hasPublishedMarketReport(r);
   return isCurrent(r) ? evidence : (!!confirmedOutcome(r) || hasDocumentedHistory(r) ||
@@ -1019,7 +1040,7 @@ function areaName(key) {
 function lots(n) { return num(n) + " " + plur("unit.lot", n); }
 
 function indexCity(c) {
-  newestCaixaObservation = null;
+  caixaObservations = null;
   relatedLotCache = {};
   relatedPlaceCache = {};
   relatedCandidates = {};
