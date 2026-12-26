@@ -249,20 +249,49 @@ def sitemap_documents(pages, site, when=None, *, route_dates=None, chunk_size=45
 #: status, the lots a district lists) dates the page.
 _VOLATILE_DATE = re.compile(r"\d{4}-\d{2}-\d{2}(?:[T ][0-9:.]+Z?)?")
 
+#: The renderer wraps every block that lists OTHER lots (related lots, other
+#: lots on the same street) in these comments. Such a block changes whenever a
+#: neighbour's price or status changes or a lot joins or leaves the district,
+#: which is not news about this page.
+OTHER_LOTS_OPEN = "<!--others-->"
+OTHER_LOTS_CLOSE = "<!--/others-->"
+_OTHER_LOTS = re.compile(re.escape(OTHER_LOTS_OPEN) + r".*?" + re.escape(OTHER_LOTS_CLOSE), re.S)
 
-def page_fingerprint(body):
-    """A short hash of a page body with observation dates blanked out."""
+#: What `h` in page-dates.json is a hash of. A manifest written under another
+#: name is compared through `legacy_page_fingerprint`, so a new fingerprint
+#: does not re-date every page on its first build.
+PAGE_FINGERPRINT = "own-content-v2"
+
+
+def _digest(text):
     import hashlib
 
-    text = _VOLATILE_DATE.sub("", body)
+    text = _VOLATILE_DATE.sub("", text)
     text = re.sub(r"\s+", " ", text).strip()
     return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
+
+
+def page_fingerprint(body):
+    """A short hash of what the page says about itself.
+
+    Observation dates are blanked out and the blocks listing other lots are
+    left out. Until 26 Dec 2026 those blocks were hashed too: between the
+    published catalogues of 20 and 22 Dec 2026 the "Lotes relacionados" ring
+    and the same-street list were the only change on 2 201 of the 2 779 lot
+    pages that changed.
+    """
+    return _digest(_OTHER_LOTS.sub("", body))
+
+
+def legacy_page_fingerprint(body):
+    """The 30 Nov 2026 fingerprint (whole body), for a manifest written with it."""
+    return _digest(body.replace(OTHER_LOTS_OPEN, "").replace(OTHER_LOTS_CLOSE, ""))
 
 
 PAGE_DATES_SCHEMA = "page-dates-v1"
 
 
-def stable_page_dates(fingerprints, previous, fallback, today):
+def stable_page_dates(fingerprints, previous, fallback, today, *, legacy=None):
     """Date each page by the day its content last changed.
 
     `previous` is the manifest of the last published build (None when it is
@@ -270,18 +299,24 @@ def stable_page_dates(fingerprints, previous, fallback, today):
     lot events). A page whose fingerprint is unchanged keeps its old date; a
     new or changed page is dated `today`. Returns (route_dates, manifest).
 
+    `legacy` holds each page's `legacy_page_fingerprint`; it is what a
+    manifest written before PAGE_FINGERPRINT existed is compared with.
+
     Google ignores lastmod on a site whose dates move without the page
     changing; on 30 Nov 2026 5,966 of 7,720 lots claimed the last import day.
     """
     today = data_date(today, required=True)
     old = {}
+    compare = fingerprints
     if isinstance(previous, dict) and previous.get("schema") == PAGE_DATES_SCHEMA:
         old = previous.get("pages") or {}
+        if previous.get("fingerprint") != PAGE_FINGERPRINT and legacy is not None:
+            compare = legacy
     bootstrap = not old
     dates, pages = {}, {}
     for path, fp in fingerprints.items():
         entry = old.get(path) if isinstance(old.get(path), dict) else None
-        if entry and entry.get("h") == fp:
+        if entry and entry.get("h") == compare.get(path):
             # Unchanged: keep its day, or keep it undated if it had none.
             try:
                 day = data_date(entry.get("d"))
@@ -294,4 +329,4 @@ def stable_page_dates(fingerprints, previous, fallback, today):
         pages[path] = {"h": fp, "d": day}
         if day:
             dates[path] = day
-    return dates, {"schema": PAGE_DATES_SCHEMA, "pages": pages}
+    return dates, {"schema": PAGE_DATES_SCHEMA, "fingerprint": PAGE_FINGERPRINT, "pages": pages}

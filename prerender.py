@@ -54,6 +54,7 @@ from seo import (
     breadcrumbs,
     canonical_url,
     data_date,
+    legacy_page_fingerprint,
     page_fingerprint,
     prerender_date,
     route_file,
@@ -723,6 +724,7 @@ async def run(a, ws_url: str, tpl: str, out: Path) -> None:
             emitted = {}
             route_dates = {}
             fingerprints: dict[str, str] = {}
+            legacy_fingerprints: dict[str, str] = {}
             inbound_routes: set[str] = set()
             lot_titles: dict[str, str] = {}
             lot_descriptions: dict[str, str] = {}
@@ -782,6 +784,7 @@ async def run(a, ws_url: str, tpl: str, out: Path) -> None:
                 if page.get("lastmod"):
                     route_dates[path] = page["lastmod"]
                 fingerprints[path] = page_fingerprint(page["body"])
+                legacy_fingerprints[path] = legacy_page_fingerprint(page["body"])
                 written += 1
                 if written % 250 == 0:
                     rate = written / max(time.time() - t0, 1e-6)
@@ -856,6 +859,7 @@ async def run(a, ws_url: str, tpl: str, out: Path) -> None:
                 previous,
                 route_dates,
                 time.strftime("%Y-%m-%d", time.gmtime()),
+                legacy=legacy_fingerprints,
             )
             pages = write_sitemap(out, emitted, a.site, a.generated, route_dates=route_dates)
             manual = load_retired_routes()

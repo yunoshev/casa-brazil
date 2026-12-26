@@ -79,6 +79,9 @@ function runtime(cities, lang = 'en', datasetCols = cols, options = {}) {
   if (options.localData) vm.runInContext('indexCity(window.__D__.cities[0])', ctx);
   else ctx.indexCity(cities[0]);
   ctx.dateReference = '2026-09-15';
+  // Archive and street indexing are tested under the base rules; the
+  // "fewer, stronger pages" experiment has its own test in seo_app.mjs.
+  ctx.INDEX_ONLY_STRONG_PAGES = false;
   return ctx;
 }
 const lotLinks = html => [...html.matchAll(/class="row lot" href="([^"]+)"/g)].map(m => m[1]);

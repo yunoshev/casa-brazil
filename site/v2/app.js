@@ -388,8 +388,31 @@ function streetSeoEligible(code) {
 function areaSeoEligible(key) {
   // A reviewed editorial note is content in its own right: a district that
   // carries one is indexable even while its inventory is thin.
+  // Counts lotSeoEligible, never lotIndexable: the experiment below takes
+  // lots out of the index, not the districts that list them.
   return !!districtNote(key) || hasAreaMarket(key) ||
     (byArea[key] || []).concat(historyByArea[key] || []).filter(lotSeoEligible).length >= 10;
+}
+
+/* Experiment "fewer, stronger pages" (owner, 26 Dec 2026). Search impressions
+ * fell from ~20/day to 0-3 after 4 Dec 2026 while home, Rio and São Paulo
+ * stayed indexed and recrawled: a ranking drop, not an indexing one. Lots
+ * (~750 words, 41% text shared with other lots) and streets (~390 words,
+ * 52-58% shared) read alike; districts share 15%. For four weeks the index
+ * keeps only the pages with something of their own: streets go noindex, and
+ * a lot stays indexable only while it also shows our verdict. reliable() is
+ * exactly what puts the verdict on a current lot (verdict()) and our estimate
+ * on an archived one; the 26 Dec 2026 catalogue has no archived lots.
+ * Every page is still built, linked and self-canonical (noindex, follow), and
+ * district and city pages are judged as before (areaSeoEligible and
+ * citySeoEligible count lotSeoEligible). Compare Search Console impressions
+ * after four weeks; false restores the previous index in one line. */
+var INDEX_ONLY_STRONG_PAGES = true;
+function lotIndexable(r) {
+  return !!r && lotSeoEligible(r) && (!INDEX_ONLY_STRONG_PAGES || reliable(r));
+}
+function streetIndexable(code) {
+  return !INDEX_ONLY_STRONG_PAGES && streetSeoEligible(code);
 }
 
 function citySeoEligible(c) {
@@ -692,7 +715,7 @@ function screenHistoricalLot(r) {
     (reliable(r) ? fact(t("archive.price.estimate"), priceText(r[C.hammer])) +
       fact(t("archive.price.market"), priceText(r[C.mkt])) : '') + '</div></section>' +
     (httpsSource(r[C.link]) ? '<p class="foot"><a href="' + esc(r[C.link]) + '" target="_blank" rel="noopener noreferrer">' +
-      esc(t("archive.source.original")) + '</a></p>' : '') + sameStreetLots(r) + relatedLots(r) + footer();
+      esc(t("archive.source.original")) + '</a></p>' : '') + otherLots(sameStreetLots(r) + relatedLots(r)) + footer();
 }
 
 /* A city we carry for its paid side only: no comps pipeline, no hammer chain,
@@ -1542,7 +1565,9 @@ function streetRow(code) {
  * and are the second-best source of search impressions after lots, yet until
  * Oct 2026 nothing the crawler still visits (home, city) linked to them: they
  * were three clicks deep and 0 of 25 sampled had been crawled. Only streets
- * that are themselves indexable are listed, most recorded sales first. */
+ * with deed evidence (streetSeoEligible) are listed, most recorded sales
+ * first; the "fewer, stronger pages" experiment makes them noindex but keeps
+ * these links (streetIndexable). */
 var CITY_STREET_LIMIT = 50;
 function cityStreets() {
   var sts = city.streets;
@@ -2160,6 +2185,16 @@ function relatedPrice(r) {
   return priceKnown(value) ? money(value) : "";
 }
 
+/* A lot page's blocks that list OTHER lots change whenever a neighbour does
+ * (its price, its status, a lot joining or leaving the district) while the
+ * page says nothing new about its own lot. The page fingerprint behind the
+ * sitemap lastmod (seo.page_fingerprint) leaves out what sits between these
+ * markers. Between the published catalogues of 20 and 22 Dec 2026 these two
+ * blocks were the only change on 2 201 of the 2 779 lot pages that changed. */
+function otherLots(html) {
+  return html ? "<!--others-->" + html + "<!--/others-->" : "";
+}
+
 var RELATED_LOT_LIMIT = 6;
 var relatedLotCache = {}, relatedPlaceCache = {}, relatedCandidates = {};
 var relatedGroups = { street: {}, area: {}, city: [] };
@@ -2689,7 +2724,7 @@ function screenLot(id) {
       (r[C.link] ? '<a class="cta" href="' + esc(r[C.link]) +
         '" target="_blank" rel="noopener" data-out="' + esc(r[C.src] || "lot") + '">' +
         t("lot.cta") + "</a>" : "") +
-    "</div>" + liveLotHistory(r) + sameStreetLots(r) + relatedLots(r) + footer();
+    "</div>" + liveLotHistory(r) + otherLots(sameStreetLots(r) + relatedLots(r)) + footer();
 }
 
 function fact(k, val) {
@@ -3351,7 +3386,7 @@ function headFor(path) {
       street: title(stx.name), district: areaName(stx.bairro),
       year: city.streets.year, value: money(main[0]), n: num(main[1]),
     }) : title(stx.name) + ", " + name + ". " + t("scope.dossier.note");
-    if (!streetSeoEligible(streetBySlug[last])) base.noindex = true;
+    if (!streetIndexable(streetBySlug[last])) base.noindex = true;
   } else if (slugToKey.fwd[last]) {
     var st = areaStat(slugToKey.fwd[last]);
     var av = { name: areaName(st.key), city: name };
@@ -3407,7 +3442,7 @@ function headFor(path) {
         t("archive.price.last") + ': ' + priceText(lastAdvertisedPrice(r)) + '. ' +
         t("lot.reference", { ref: ref });
     }
-    if (!(r && lotSeoEligible(r))) base.noindex = true;
+    if (!lotIndexable(r)) base.noindex = true;
   } else if (archivePageNumber(path)) {
     var archivePage = archivePageNumber(path);
     base.title = t("archive.h1", { city: name });

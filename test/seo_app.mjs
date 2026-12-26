@@ -32,6 +32,9 @@ const ctx = vm.createContext({ window, LANG, URL });
 vm.runInContext(functions, ctx);
 ctx.indexCity(city);
 ctx.dateReference = '2026-09-15';
+// The base indexing rules are tested with the "fewer, stronger pages"
+// experiment off; the experiment itself is tested after them.
+ctx.INDEX_ONLY_STRONG_PAGES = false;
 
 function crawlAll(runtime) {
   let path = runtime.href('/all'), previous = null;
@@ -324,9 +327,30 @@ ctx.indexCity(city);
 assert.match(ctx.screenLot('strong'), /Dados deste lote/);
 assert.match(ctx.screenLot('strong'), /status da disponibilidade/);
 assert.match(ctx.screenLot('strong'), /lance inicial por m²/);
+// seo.page_fingerprint leaves out what sits between these exact markers.
+assert.match(ctx.screenLot('strong'), /<!--others--><section class="sec (?:same-street|related)-lots"[\s\S]*<\/section><!--\/others-->/,
+  'blocks listing other lots are fenced off from the page fingerprint');
 assert.match(ctx.screenStreet('seo'), /Resumo do catálogo desta página/);
 assert.equal(ctx.headFor(ctx.href('/r/seo')).noindex, undefined);
 assert.equal(ctx.headFor(base + 'copacabana/').noindex, undefined);
+// Experiment "fewer, stronger pages" (26 Dec 2026): streets leave the index
+// and a lot stays only while it shows our verdict. Every page is still built
+// and linked; districts are judged by the base rule, so they do not move.
+const areaIndexBefore = ctx.headFor(base + 'copacabana/').noindex;
+assert.equal(areaIndexBefore, undefined, 'indexable through its eligible lots, most of them without a verdict');
+ctx.INDEX_ONLY_STRONG_PAGES = true;
+assert.equal(ctx.headFor(ctx.href('/l/reliable')).noindex, undefined, 'eligible and shows a verdict');
+assert.ok(ctx.verdict(reliable), 'the indexable lot really shows a verdict');
+assert.equal(ctx.headFor(strongPath).noindex, true, 'eligible, but no verdict');
+assert.equal(ctx.headFor(ctx.href('/l/partial-caixa')).noindex, true, 'in the Caixa list, but no verdict');
+assert.equal(ctx.headFor(weakPath).noindex, true, 'still ineligible');
+assert.equal(ctx.lotSeoEligible(partialCaixa), true, 'the base rule itself is unchanged');
+assert.equal(ctx.headFor(ctx.href('/r/seo')).noindex, true, 'street pages are noindex');
+assert.match(ctx.screenStreet('seo'), /Resumo do catálogo desta página/, 'the street page is still built');
+assert.ok(ctx.screenCity().includes('href="' + ctx.href('/r/seo') + '"'), 'the city page still links the street');
+assert.ok(ctx.screenLot('strong') !== null, 'a noindex lot is still built');
+assert.equal(ctx.headFor(base + 'copacabana/').noindex, areaIndexBefore, 'district eligibility does not move');
+ctx.INDEX_ONLY_STRONG_PAGES = false;
 // A lot's day is when its page changed (first seen 09-12), not the day an
 // import last saw or checked it (09-13, 09-14): those move without the page.
 assert.equal(ctx.lotLastmod(strongPath), '2026-09-12');

@@ -5,7 +5,13 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1]))
-from seo import page_fingerprint, sitemap_documents, stable_page_dates
+from seo import (
+    PAGE_FINGERPRINT,
+    legacy_page_fingerprint,
+    page_fingerprint,
+    sitemap_documents,
+    stable_page_dates,
+)
 
 
 class SitemapFreshnessTests(unittest.TestCase):
@@ -50,6 +56,48 @@ class StablePageDatesTests(unittest.TestCase):
         )
         self.assertEqual(dates, {"/a/": "2026-10-01", "/b/": "2026-11-30", "/c/": "2026-11-30"})
         self.assertEqual(manifest["pages"]["/b/"], {"h": "y2", "d": "2026-11-30"})
+
+    def test_blocks_listing_other_lots_do_not_change_the_fingerprint(self):
+        """26 Dec 2026: the six-neighbour ring re-dated most lots on every list."""
+        own = "<h1>Rua A, 1</h1><p>lance R$ 85.687</p>"
+        a = own + "<!--others--><a>Rua B, 2 · R$ 90.000</a><!--/others-->"
+        b = own + "<!--others--><a>Rua C, 3 · R$ 70.000</a><!--/others-->"
+        c = own.replace("85.687", "79.000") + "<!--others--><a>Rua C, 3</a><!--/others-->"
+        self.assertEqual(page_fingerprint(a), page_fingerprint(b))
+        self.assertNotEqual(page_fingerprint(b), page_fingerprint(c))
+        self.assertNotEqual(legacy_page_fingerprint(a), legacy_page_fingerprint(b))
+        self.assertEqual(
+            legacy_page_fingerprint(a),
+            legacy_page_fingerprint(own + "<a>Rua B, 2 · R$ 90.000</a>"),
+            "the legacy hash reads the body as the 30 Nov build rendered it",
+        )
+
+    def test_a_manifest_of_the_old_fingerprint_is_compared_through_legacy_hashes(self):
+        prev = {
+            "schema": "page-dates-v1",
+            "pages": {
+                "/a/": {"h": "old-a", "d": "2026-10-01"},
+                "/b/": {"h": "old-b", "d": "2026-10-01"},
+            },
+        }
+        dates, manifest = stable_page_dates(
+            {"/a/": "new-a", "/b/": "new-b"},
+            prev,
+            {},
+            "2026-12-20",
+            legacy={"/a/": "old-a", "/b/": "changed-b"},
+        )
+        self.assertEqual(dates, {"/a/": "2026-10-01", "/b/": "2026-12-20"})
+        self.assertEqual(manifest["fingerprint"], PAGE_FINGERPRINT)
+        self.assertEqual(manifest["pages"]["/a/"], {"h": "new-a", "d": "2026-10-01"})
+        again, _ = stable_page_dates(
+            {"/a/": "new-a", "/b/": "new-b"}, manifest, {}, "2026-12-21", legacy={}
+        )
+        self.assertEqual(
+            again,
+            {"/a/": "2026-10-01", "/b/": "2026-12-20"},
+            "once written, the manifest is compared by the new fingerprint",
+        )
 
     def test_first_build_uses_event_dates_and_keeps_undated_pages_undated(self):
         dates, manifest = stable_page_dates(
