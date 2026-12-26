@@ -76,6 +76,9 @@ DISTRICT_NOTES = HERE / "site" / "content" / "district-notes.json"
 # Aggregates of the São Paulo ITBI register written by study_auction_discount.py;
 # the register itself stays private.
 AUCTION_STUDY = HERE / "site" / "content" / "auction-study.json"
+# Reviewed buyer guides: static editorial text in the three shipped languages,
+# with every legal statement linked to its primary source.
+GUIDES = HERE / "site" / "content" / "guides.json"
 SAVED_ANALYSES = HERE / "site" / "content" / "saved-analyses.json"
 LIFECYCLE_RECEIPT = HERE / "data" / "site.json.release.json"
 
@@ -573,6 +576,253 @@ def load_auction_study(path: Path, cities: list[dict]) -> dict | None:
         "periods": periods,
         "price_thirds": [summary(row) for row in thirds],
     }
+
+
+#: Live figures a guide paragraph may quote as `{name}`. app.js computes them
+#: from the payload at render time (`guideFacts`); a paragraph whose figure is
+#: unavailable is left out rather than printed with a hole. `?name` marks a
+#: yes/no condition: the paragraph is shown only when it holds.
+GUIDE_TOKENS = frozenset(
+    {
+        "list_date",
+        "caixa_n",
+        "cities_n",
+        "top_mod",
+        "top_mod_n",
+        "top_mod_pct",
+        "direct_ratio",
+        "sfi_ratio",
+        "rel_n",
+        "open_ratio",
+        "below_pct",
+        "hammer_ratio",
+        "study_n",
+        "study_median",
+        "jud_n",
+        "?median_above",
+        "?median_below",
+    }
+)
+#: Data blocks app.js draws under a section (`guideBlock`).
+GUIDE_BLOCKS = frozenset({"caixa_modalities", "caixa_cities", "sale_forms"})
+#: Pages a guide may link to besides its own sources: another guide, the study.
+GUIDE_PAGE_LINKS = frozenset({"@study"})
+_GUIDE_TOKEN = re.compile(r"\{(\??[a-z_]+)\}")
+_GUIDE_LINK = re.compile(r"\[([^\[\]]+)\]\(([@a-z0-9-]+)\)")
+
+
+def load_guides(path: Path) -> list[dict]:
+    """Reviewed buyer guides: long editorial pages bound to cited sources.
+
+    A guide is static authored copy in the three shipped languages: sections of
+    paragraphs, a short FAQ and the primary sources its legal statements link
+    to (`[text](source-id)`). Live figures enter only through the named tokens
+    in GUIDE_TOKENS, and every language of a paragraph must use the same tokens
+    and the same links, so a translation cannot silently drop a number or a
+    citation. Nothing here is generated at render time.
+    """
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text())
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError("invalid guides JSON") from exc
+    if (
+        not isinstance(data, dict)
+        or set(data) != {"schema", "guides"}
+        or data["schema"] != "guides-v1"
+        or not isinstance(data["guides"], list)
+    ):
+        raise ValueError("invalid guides schema")
+    langs = ("pt", "en", "ru")
+    guide_ids = {g.get("id") for g in data["guides"] if isinstance(g, dict)}
+
+    def day(value: Any) -> str:
+        if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+            raise ValueError("invalid guide date")
+        if date.fromisoformat(value) > date.today():
+            raise ValueError("guide date in the future")
+        return value
+
+    def text(value: Any, limit: int) -> bool:
+        return (
+            isinstance(value, str)
+            and 0 < len(value.strip()) <= limit
+            and not re.search(r"[<>\x00-\x08]", value)
+        )
+
+    def localized(value: Any, limit: int) -> dict[str, str]:
+        if not isinstance(value, dict) or set(value) != set(langs):
+            raise ValueError("guide text is missing a language")
+        if not all(text(value[lang], limit) for lang in langs):
+            raise ValueError("guide text is empty, too long or unsafe")
+        return {lang: value[lang] for lang in langs}
+
+    def marks(value: str, sources: set[str], own: str) -> tuple:
+        tokens = _GUIDE_TOKEN.findall(value)
+        if unknown := set(tokens) - GUIDE_TOKENS:
+            raise ValueError(f"guide uses unknown figures: {sorted(unknown)}")
+        links = _GUIDE_LINK.findall(value)
+        for _label, target in links:
+            if target.startswith("@"):
+                if target not in GUIDE_PAGE_LINKS and (
+                    target[1:] not in guide_ids or target[1:] == own
+                ):
+                    raise ValueError(f"guide links to an unknown page: {target}")
+            elif target not in sources:
+                raise ValueError(f"guide cites an unknown source: {target}")
+        # Square brackets outside a link are a link that did not parse.
+        if re.search(r"[\[\]]", _GUIDE_LINK.sub("", value)):
+            raise ValueError("guide text has a malformed link")
+        return tuple(sorted(tokens)), tuple(sorted(t for _l, t in links))
+
+    def paragraphs(value: Any, low: int, high: int, limit: int, sources: set, own: str):
+        if not isinstance(value, dict) or set(value) != set(langs):
+            raise ValueError("guide text is missing a language")
+        out: dict[str, list[str]] = {}
+        for lang in langs:
+            items = value[lang]
+            if not isinstance(items, list) or not low <= len(items) <= high:
+                raise ValueError("guide section has the wrong number of paragraphs")
+            if not all(text(item, limit) for item in items):
+                raise ValueError("guide paragraph is empty, too long or unsafe")
+            out[lang] = list(items)
+        if len({len(out[lang]) for lang in langs}) != 1:
+            raise ValueError("guide languages disagree on the number of paragraphs")
+        for i in range(len(out["pt"])):
+            if len({marks(out[lang][i], sources, own) for lang in langs}) != 1:
+                raise ValueError("guide languages disagree on figures or links")
+        return out
+
+    def matched(value: dict[str, str], sources: set, own: str) -> dict[str, str]:
+        if len({marks(value[lang], sources, own) for lang in langs}) != 1:
+            raise ValueError("guide languages disagree on figures or links")
+        return value
+
+    def source_url(value: Any) -> bool:
+        if not isinstance(value, str) or not value or re.search(r"[\s<>\"'\\\\]", value):
+            return False
+        try:
+            parsed = urlsplit(value)
+        except ValueError:
+            return False
+        return (
+            parsed.scheme == "https"
+            and bool(parsed.hostname)
+            and parsed.username is None
+            and parsed.password is None
+            and urlunsplit(parsed) == value
+        )
+
+    required = {
+        "id",
+        "slug",
+        "reviewed_at",
+        "title",
+        "description",
+        "h1",
+        "lede",
+        "teaser",
+        "sections",
+        "faq",
+        "sources",
+    }
+    result: list[dict] = []
+    seen_slugs: set[str] = set()
+    seen_ids: set[str] = set()
+    for guide in data["guides"]:
+        if not isinstance(guide, dict) or set(guide) != required:
+            raise ValueError("invalid guide fields")
+        gid, slug = guide["id"], guide["slug"]
+        if not isinstance(gid, str) or not re.fullmatch(r"[a-z][a-z0-9-]{1,30}", gid):
+            raise ValueError("invalid guide id")
+        if not isinstance(slug, str) or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
+            raise ValueError("invalid guide slug")
+        if gid in seen_ids or slug in seen_slugs:
+            raise ValueError("duplicate guide")
+        seen_ids.add(gid)
+        seen_slugs.add(slug)
+        reviewed = day(guide["reviewed_at"])
+        raw_sources = guide["sources"]
+        if not isinstance(raw_sources, list) or not 1 <= len(raw_sources) <= 16:
+            raise ValueError("guide needs 1..16 sources")
+        sources = []
+        for source in raw_sources:
+            if not isinstance(source, dict) or set(source) != {"id", "label", "url", "observed_at"}:
+                raise ValueError("invalid guide source")
+            if not isinstance(source["id"], str) or not re.fullmatch(r"[a-z0-9-]+", source["id"]):
+                raise ValueError("invalid guide source id")
+            if not source_url(source["url"]) or day(source["observed_at"]) > reviewed:
+                raise ValueError("invalid guide source")
+            sources.append(
+                {
+                    "id": source["id"],
+                    "label": localized(source["label"], 200),
+                    "url": source["url"],
+                    "observed_at": source["observed_at"],
+                }
+            )
+        ids = {s["id"] for s in sources}
+        if len(ids) != len(sources):
+            raise ValueError("duplicate guide source")
+        title = localized(guide["title"], 70)
+        description = localized(guide["description"], 165)
+        for value in (title, description, localized(guide["h1"], 120)):
+            if any(_GUIDE_TOKEN.search(v) or _GUIDE_LINK.search(v) for v in value.values()):
+                raise ValueError("guide head text cannot carry figures or links")
+        sections = []
+        if not isinstance(guide["sections"], list) or not 3 <= len(guide["sections"]) <= 10:
+            raise ValueError("guide needs 3..10 sections")
+        for section in guide["sections"]:
+            if not isinstance(section, dict) or not {"h2", "body"} <= set(section) <= {
+                "h2",
+                "body",
+                "steps",
+                "block",
+            }:
+                raise ValueError("invalid guide section")
+            block = section.get("block")
+            if block is not None and block not in GUIDE_BLOCKS:
+                raise ValueError("unknown guide block")
+            steps = section.get("steps", False)
+            if not isinstance(steps, bool):
+                raise ValueError("invalid guide section steps flag")
+            sections.append(
+                {
+                    "h2": localized(section["h2"], 120),
+                    "body": paragraphs(section["body"], 1, 10, 1200, ids, gid),
+                    "steps": steps,
+                    "block": block,
+                }
+            )
+        faq = []
+        if not isinstance(guide["faq"], list) or not 2 <= len(guide["faq"]) <= 8:
+            raise ValueError("guide needs 2..8 questions")
+        for item in guide["faq"]:
+            if not isinstance(item, dict) or set(item) != {"q", "a"}:
+                raise ValueError("invalid guide question")
+            faq.append(
+                {
+                    "q": localized(item["q"], 200),
+                    "a": matched(localized(item["a"], 900), ids, gid),
+                }
+            )
+        result.append(
+            {
+                "id": gid,
+                "slug": slug,
+                "reviewed_at": reviewed,
+                "title": title,
+                "description": description,
+                "h1": localized(guide["h1"], 120),
+                "lede": matched(localized(guide["lede"], 600), ids, gid),
+                "teaser": localized(guide["teaser"], 200),
+                "sections": sections,
+                "faq": faq,
+                "sources": sources,
+            }
+        )
+    return result
 
 
 def load_document_reports(path: Path, source: dict) -> dict:
@@ -1644,6 +1894,9 @@ def main() -> None:
     auction_study = load_auction_study(AUCTION_STUDY, cities)
     if auction_study:
         payload["auction_study"] = auction_study
+    guides = load_guides(GUIDES)
+    if guides:
+        payload["guides"] = guides
     from saved_analyses import load_saved_analyses
 
     payload["saved_analyses"] = load_saved_analyses(SAVED_ANALYSES, src)

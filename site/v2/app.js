@@ -1370,6 +1370,8 @@ function screenHome() {
       }) + "</p>" : "") +
     "</section>" +
 
+    guidesBlock() +
+
     '<p class="foot">' + footNote() + "</p>" + langbar();
 }
 
@@ -1781,6 +1783,8 @@ function screenCity() {
         t("city.top.caveat", { honest: link("/honest", t("nav.honest")) }) + "</p>" +
       '<a class="cta" href="' + href("/all") + '">' + t("city.cta") + "</a>" +
     "</section>" : "") +
+
+    guidesBlock() +
 
     footer();
 }
@@ -2949,6 +2953,271 @@ function screenStudy() {
     footer();
 }
 
+/* ---- buyer guides ---------------------------------------------- */
+
+/* Long answers to the questions a buyer types: how a Caixa purchase works,
+ * who pays old condo and IPTU debts, what to do about an occupied property.
+ * The prose is reviewed editorial copy (site/content/guides.json, checked by
+ * proto_build.load_guides); every legal statement links its primary source.
+ * The numbers are not typed into the prose: a paragraph names a figure
+ * (`{caixa_n}`) and this file computes it from the catalogue the page is
+ * built from, so a guide says what the newest Caixa list says. A paragraph
+ * whose figure cannot be computed honestly — too few lots, no list — is left
+ * out, never printed with a hole. National pages: no city in the path. */
+var GUIDE_MIN_N = 30;
+var GUIDE_ROW_MIN_N = 10;
+var GUIDE_DISTRICTS = 3;
+/* Caixa's own names for sales of property it already owns, as they appear in
+ * the list's "Modalidade de venda" column. "Leilão SFI…" are the auctions of
+ * the fiduciary-sale law and are counted apart. */
+var GUIDE_DIRECT_MODS = ["Venda Direta Online", "Venda Online", "Licitação Aberta"];
+
+function guides() {
+  return (Array.isArray(D.guides) ? D.guides : []).filter(function (g) {
+    return g && typeof g.slug === "string" && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(g.slug) &&
+      g.h1 && g.title && g.description && Array.isArray(g.sections);
+  });
+}
+function guideById(id) { return guides().filter(function (g) { return g.id === id; })[0] || null; }
+function guideBySlug(slug) { return guides().filter(function (g) { return g.slug === slug; })[0] || null; }
+function guideHref(g) { return ROOT + "/" + SEG.guide + "/" + g.slug + "/"; }
+function guideForPath(path) {
+  var p = String(path || "").replace(/^\/+|\/+$/g, "").split("/").filter(Boolean);
+  return p.length === 3 && p[0] === ROOT.replace(/^\//, "") && p[1] === SEG.guide ? guideBySlug(p[2]) : null;
+}
+function guidePick(value) {
+  return value && typeof value === "object" ? (value[LANG.code] || value.pt || "") : "";
+}
+function guideShare(n, total) { return total ? Math.round(100 * n / total) + "%" : null; }
+function guideRatio(rows, den) {
+  var xs = rows.filter(function (r) { return positiveNumber(r[C.preco]) && positiveNumber(r[den]); })
+    .map(function (r) { return r[C.preco] / r[den]; });
+  return xs.length ? { n: xs.length, v: median(xs) } : { n: 0, v: null };
+}
+function isDirectMod(r) { return GUIDE_DIRECT_MODS.indexOf(String(r[C.mod] || "")) >= 0; }
+function isSfiMod(r) { return String(r[C.mod] || "").indexOf("Leilão SFI") === 0; }
+
+/* The newest Caixa list per city, plus what the catalogue holds besides it. */
+function guideStats() {
+  var all = [], cities = [], newest = "";
+  (D.cities || []).forEach(function (c) {
+    var rows = c.rows.filter(function (r) { return isCaixaLot(r) && observedPartialCaixaPresence(r, c); });
+    var stamp = newestCaixaObservationFor(c.uf);
+    if (rows.length && stamp && stamp.slice(0, 10) > newest) newest = stamp.slice(0, 10);
+    var current = currentRows(c);
+    cities.push({
+      city: c, rows: rows,
+      jud: current.filter(function (r) { return !!r[C.jud]; }).length,
+      other: current.filter(function (r) { return !r[C.jud] && !isCaixaLot(r); }).length,
+    });
+    all = all.concat(rows);
+  });
+  return { rows: all, cities: cities, date: newest };
+}
+
+/* Every figure a guide may name. Raw numbers are decided here; wording stays
+ * in the guide's own language, so a figure is formatted, never phrased. */
+function guideFacts(stats) {
+  var s = stats || guideStats(), f = {}, rows = s.rows;
+  var jud = s.cities.reduce(function (sum, x) { return sum + x.jud; }, 0);
+  if (jud) f.jud_n = num(jud);
+  var study = auctionStudy();
+  if (study && studyHref()) {
+    f.study_n = num(study.building.n);
+    f.study_median = pct(study.building.median, false);
+  }
+  var measured = (D.cities || []).filter(function (c) {
+    return c.chain && c.chain.basis === "measured" && c.chain.hammer_over_asking > 0;
+  })[0];
+  if (measured) f.hammer_ratio = Math.round(100 * measured.chain.hammer_over_asking) + "%";
+  if (!rows.length || !s.date) return f;
+  f.list_date = s.date;
+  f.caixa_n = num(rows.length);
+  f.cities_n = num((D.cities || []).length);
+  var mods = guideModalities(rows);
+  if (mods.length) {
+    f.top_mod = mods[0].name;
+    f.top_mod_n = num(mods[0].n);
+    f.top_mod_pct = guideShare(mods[0].n, rows.length);
+  }
+  var direct = guideRatio(rows.filter(isDirectMod), C.aval);
+  if (direct.n >= GUIDE_MIN_N) f.direct_ratio = Math.round(100 * direct.v) + "%";
+  var sfi = guideRatio(rows.filter(isSfiMod), C.aval);
+  if (sfi.n >= GUIDE_MIN_N) f.sfi_ratio = Math.round(100 * sfi.v) + "%";
+  var rel = rows.filter(function (r) { return reliable(r) && typeof r[C.margin] === "number"; });
+  if (rel.length >= GUIDE_MIN_N) {
+    f.rel_n = num(rel.length);
+    var open = guideRatio(rel, C.mkt);
+    if (open.n >= GUIDE_MIN_N) f.open_ratio = Math.round(100 * open.v) + "%";
+    f.below_pct = guideShare(rel.filter(function (r) { return r[C.margin] > 0; }).length, rel.length);
+    var mid = median(rel.map(function (r) { return r[C.margin]; }));
+    f.median_above = mid < 0;
+    f.median_below = mid > 0;
+  }
+  return f;
+}
+
+function guideModalities(rows) {
+  var by = {};
+  rows.forEach(function (r) {
+    var name = String(r[C.mod] || "").trim();
+    if (name) (by[name] = by[name] || []).push(r);
+  });
+  return Object.keys(by).map(function (name) { return { name: name, n: by[name].length, rows: by[name] }; })
+    .sort(function (a, b) { return b.n - a.n || a.name.localeCompare(b.name); });
+}
+
+/* One paragraph: escaped, links resolved, figures filled — or null when a
+ * figure it names is missing or a condition it carries does not hold. */
+function guideText(g, s, facts) {
+  if (typeof s !== "string") return null;
+  var names = (s.match(/\{\??[a-z_]+\}/g) || []).map(function (m) { return m.slice(1, -1); });
+  for (var i = 0; i < names.length; i++) {
+    var name = names[i];
+    if (name.charAt(0) === "?" ? facts[name.slice(1)] !== true : facts[name] == null) return null;
+  }
+  return esc(s)
+    .replace(/\[([^\[\]]+)\]\(([@a-z0-9-]+)\)/g, function (m, label, target) {
+      return guideLink(g, target, label);
+    })
+    .replace(/\{(\??[a-z_]+)\}/g, function (m, name) {
+      return name.charAt(0) === "?" ? "" : esc(facts[name]);
+    }).trim();
+}
+function guideLink(g, target, label) {
+  if (target === "@study") {
+    return studyHref() ? '<a href="' + esc(studyHref()) + '">' + label + "</a>" : label;
+  }
+  if (target.charAt(0) === "@") {
+    var other = guideById(target.slice(1));
+    return other ? '<a href="' + esc(guideHref(other)) + '">' + label + "</a>" : label;
+  }
+  var source = (g.sources || []).filter(function (x) { return x.id === target; })[0];
+  var url = source && httpsSource(source.url);
+  return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + label + "</a>" : label;
+}
+
+function guideTable(head, body) {
+  return '<div class="study-table guide-table"><table><thead><tr>' + head.map(function (h) {
+    return '<th scope="col">' + esc(t(h)) + "</th>";
+  }).join("") + "</tr></thead><tbody>" + body.join("") + "</tbody></table></div>";
+}
+function guideRatioCell(rows) {
+  var x = guideRatio(rows, C.aval);
+  return x.n >= GUIDE_ROW_MIN_N ? Math.round(100 * x.v) + "%" : "—";
+}
+
+/* The districts of a city with the most lots in the newest list that are
+ * pages in their own right. Indexing a city builds its district slugs; the
+ * caller's city is restored before returning. */
+function guideDistricts(c, rows) {
+  var before = city, links = [];
+  if (c.slug !== city.slug) indexCity(c);
+  var by = {};
+  rows.forEach(function (r) {
+    var key = areaOf(r);
+    if (key && slugToKey.rev[key] && areaSeoEligible(key)) by[key] = (by[key] || 0) + 1;
+  });
+  links = Object.keys(by).sort(function (a, b) { return by[b] - by[a] || a.localeCompare(b); })
+    .slice(0, GUIDE_DISTRICTS).map(function (key) {
+      return '<a href="' + esc(href("/a/" + encodeURIComponent(key))) + '">' + esc(areaName(key)) + "</a>";
+    });
+  if (before.slug !== city.slug) indexCity(before);
+  return links.join(", ");
+}
+
+function guideBlock(name, stats) {
+  var caption = stats.date
+    ? '<p class="foot">' + esc(t("guide.live", { date: stats.date })) + "</p>" : "";
+  var listed = stats.cities.filter(function (x) { return x.rows.length; });
+  if (name === "caixa_modalities") {
+    if (!stats.rows.length) return '<p class="foot">' + esc(t("guide.empty")) + "</p>";
+    return guideTable(["guide.col.modality", "guide.col.lots", "guide.col.share", "guide.col.ratio"],
+      guideModalities(stats.rows).map(function (m) {
+        return '<tr><th scope="row">' + esc(m.name) + "</th><td>" + esc(num(m.n)) + "</td><td>" +
+          esc(guideShare(m.n, stats.rows.length)) + "</td><td>" + esc(guideRatioCell(m.rows)) + "</td></tr>";
+      })) + caption;
+  }
+  if (name === "caixa_cities") {
+    if (!listed.length) return '<p class="foot">' + esc(t("guide.empty")) + "</p>";
+    return guideTable(["guide.col.city", "guide.col.caixa", "guide.col.vdo", "guide.col.directratio", "guide.col.districts"],
+      listed.map(function (x) {
+        var vdo = x.rows.filter(function (r) { return r[C.mod] === "Venda Direta Online"; }).length;
+        return '<tr><th scope="row"><a href="' + esc(cityBase(x.city)) + '">' + esc(x.city.nome) + "</a></th><td>" +
+          esc(num(x.rows.length)) + "</td><td>" + esc(guideShare(vdo, x.rows.length)) + "</td><td>" +
+          esc(guideRatioCell(x.rows.filter(isDirectMod))) + '</td><td class="guide-districts">' +
+          (guideDistricts(x.city, x.rows) || "—") + "</td></tr>";
+      })) + caption;
+  }
+  if (name === "sale_forms") {
+    return guideTable(["guide.col.city", "guide.col.caixa", "guide.col.judicial", "guide.col.sellers"],
+      stats.cities.map(function (x) {
+        return '<tr><th scope="row"><a href="' + esc(cityBase(x.city)) + '">' + esc(x.city.nome) + "</a></th><td>" +
+          esc(num(x.rows.length)) + "</td><td>" + esc(num(x.jud)) + "</td><td>" + esc(num(x.other)) + "</td></tr>";
+      })) + caption;
+  }
+  return "";
+}
+
+function guideRow(g) {
+  return '<a class="row noted" href="' + esc(guideHref(g)) + '">' +
+    '<div class="r1"><span class="nm">' + esc(guidePick(g.h1)) + "</span></div>" +
+    '<div class="sub">' + esc(guidePick(g.teaser)) + "</div></a>";
+}
+/* The guides, linked from the pages Google revisits: home and the cities.
+ * Not in footer(): that would re-date thirteen thousand pages at once. */
+function guidesBlock() {
+  var list = guides();
+  return list.length ? '<section class="sec guides"><div class="sechead"><h2>' + esc(t("guides.h2")) +
+    '</h2><span class="n">' + esc(t("guides.note")) + '</span></div><div class="rowlist">' +
+    list.map(guideRow).join("") + "</div></section>" : "";
+}
+
+function screenGuide(g) {
+  var stats = guideStats(), facts = guideFacts(stats);
+  function sec(h2, inner, cls) {
+    return '<section class="sec study guide' + (cls ? " " + cls : "") + '"><div class="sechead"><h2>' +
+      esc(h2) + "</h2></div>" + inner + "</section>";
+  }
+  var lede = guideText(g, guidePick(g.lede), facts);
+  var body = g.sections.map(function (s) {
+    var items = (s.body && (s.body[LANG.code] || s.body.pt) || []).map(function (p) {
+      return guideText(g, p, facts);
+    }).filter(Boolean);
+    var block = s.block ? guideBlock(s.block, stats) : "";
+    if (!items.length && !block) return "";
+    var text = s.steps
+      ? '<ol class="guide-steps">' + items.map(function (p) { return "<li>" + p + "</li>"; }).join("") + "</ol>"
+      : items.map(function (p) { return "<p>" + p + "</p>"; }).join("");
+    return sec(guidePick(s.h2), text + block);
+  }).join("");
+  var faq = (g.faq || []).map(function (item) {
+    var a = guideText(g, guidePick(item.a), facts);
+    return a ? "<h3>" + esc(guidePick(item.q)) + "</h3><p>" + a + "</p>" : "";
+  }).join("");
+  var sources = (g.sources || []).map(function (s) {
+    var url = httpsSource(s.url);
+    return url ? '<li><a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(guidePick(s.label)) + '</a> <span class="n">' + esc(t("guide.sources.seen", { date: s.observed_at })) +
+      "</span></li>" : "";
+  }).join("");
+  var others = guides().filter(function (x) { return x.id !== g.id; });
+  return '<div class="hero">' + back("/", t("seo.brazil")) +
+      '<p class="kicker"><i></i>' + esc(t("guide.kicker")) + "</p>" +
+      "<h1>" + esc(guidePick(g.h1)) + "</h1>" +
+      (lede ? '<p class="lede">' + lede + "</p>" : "") +
+      '<p class="foot">' + esc(t("guide.reviewed", { date: g.reviewed_at })) + "</p>" +
+      '<p class="note">' + esc(t("guide.legal")) + "</p>" +
+    "</div>" +
+    body +
+    (faq ? sec(t("guide.faq.h2"), faq, "guide-faq") : "") +
+    (sources ? sec(t("guide.sources.h2"), '<ol class="guide-sources">' + sources + "</ol>") : "") +
+    (others.length ? '<section class="sec guides"><div class="sechead"><h2>' + esc(t("guide.others.h2")) +
+      '</h2></div><div class="rowlist">' + others.map(guideRow).join("") + "</div></section>" : "") +
+    '<p class="note">' + esc(t("guide.legal")) + "</p>" +
+    '<p class="foot">' + footNote() + "</p>" + langbar();
+}
+
 function screenHonest() {
   var s = city.stats;
   var mo = marketOnly();
@@ -3080,7 +3349,7 @@ function back(url, label) {
  * this is the single place that knows what they look like on the wire. */
 var ROOT = "/leilao-de-imoveis";
 var SEG = { all: "todos-os-lotes", archive: "arquivo", honest: "como-calculamos", lot: "lote", rua: "rua",
-  study: "quanto-desconta-o-leilao" };
+  study: "quanto-desconta-o-leilao", guide: "guias" };
 
 /* A lot's URL carries what the lot is, not what the database calls it:
  *   /lote/apartamento-64m2-penha-circular-0e2af7f775f1e45c/
@@ -3163,6 +3432,11 @@ function screenFor(path) {
   atCity = false;
   if (!p.length) return screenHome();
   if (p.length === 1 && p[0] === "404") return screenNotFound();
+  // A guide belongs to no city: /leilao-de-imoveis/guias/<slug>/.
+  if (p[0] === SEG.guide) {
+    var guide = p.length === 2 ? guideBySlug(p[1]) : null;
+    return guide ? screenGuide(guide) : null;
+  }
   atCity = true;
 
   var named = D.cities.filter(function (c) {
@@ -3197,6 +3471,8 @@ function screenFor(path) {
 }
 
 function pageTrail(path) {
+  var guide = guideForPath(path);
+  if (guide) return [{ path: "/", name: t("seo.brazil") }, { path: path, name: guidePick(guide.h1) }];
   if (!atCity || path === "/404") return [];
   var trail = [{ path: "/", name: t("seo.brazil") },
     { path: cityBase(), name: city.nome }];
@@ -3285,6 +3561,7 @@ function lotLastmod(path) {
 }
 
 function routeLastmod(path) {
+  if (guideForPath(path)) return null;
   var parts = String(path || "").split("/").filter(Boolean);
   var last = parts[parts.length - 1] || "";
   if (parts[parts.length - 2] === SEG.lot) return lotLastmod(path);
@@ -3371,6 +3648,12 @@ function headFor(path) {
       lots: lots(n.lots),
       cities: num(D.cities.length) + " " + plur("unit.city", D.cities.length),
     });
+    return base;
+  }
+  var guide = guideForPath(path);
+  if (guide) {
+    base.title = guidePick(guide.title);
+    base.desc = guidePick(guide.description);
     return base;
   }
   if (!city) return base;

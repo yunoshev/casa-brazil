@@ -847,3 +847,13 @@ svg.map .lbl{fill:var(--ink); stroke:var(--card)}
 .study-table tbody tr:last-child th,.study-table tbody tr:last-child td{border-bottom:0}
 .study blockquote.cite{margin:6px 0 0; padding:12px 14px; border-left:3px solid var(--line); background:var(--sunk);
   border-radius:0 12px 12px 0; font-size:14.5px; color:var(--ink2)}
+/* Buyer guides: long reviewed copy on the study page's type scale. */
+.guide-steps{margin:0 0 10px; padding-left:22px; max-width:68ch}
+.guide-steps li{margin:0 0 8px; line-height:1.55; font-size:15.5px}
+.guide-faq h3{font-size:16.5px; line-height:1.35; margin:18px 0 6px; max-width:68ch}
+.guide-faq h3:first-of-type{margin-top:4px}
+.guide-sources{margin:0; padding-left:22px; max-width:72ch; font-size:14px; line-height:1.5}
+.guide-sources li{margin:0 0 6px}
+.guide-sources .n{color:var(--ink3); font-size:12.5px}
+.guide-table td.guide-districts{white-space:normal; text-align:left; min-width:14ch}
+.guides .row.noted .sub{white-space:normal}

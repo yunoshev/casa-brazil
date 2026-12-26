@@ -1,0 +1,891 @@
+{
+ "schema": "guides-v1",
+ "guides": [
+  {
+   "id": "caixa",
+   "slug": "como-comprar-imovel-da-caixa-em-leilao",
+   "reviewed_at": "2026-12-26",
+   "title": {
+    "pt": "Como comprar imóvel da Caixa em leilão: modalidades e preço real",
+    "en": "How to buy a Caixa property at auction: sale types and real price",
+    "ru": "Как купить объект Caixa на торгах: формы продажи и реальная цена"
+   },
+   "description": {
+    "pt": "As modalidades da lista da Caixa, o que o preço e o desconto significam e quanto um leilão realmente desconta, com os números da lista mais recente.",
+    "en": "The sale types in Caixa's list, what its price and discount mean and how much an auction really knocks off, with figures from the newest list.",
+    "ru": "Формы продажи в списке Caixa, что значат цена и скидка и сколько на самом деле даёт аукцион — с цифрами самого свежего списка."
+   },
+   "h1": {
+    "pt": "Como comprar um imóvel da Caixa em leilão",
+    "en": "How to buy a Caixa property at auction",
+    "ru": "Как купить объект Caixa на торгах"
+   },
+   "lede": {
+    "pt": "A Caixa publica uma lista dos imóveis que tem à venda, com preço, avaliação, desconto e modalidade. Este guia explica o que cada coluna diz e o que ela não diz, como funcionam as modalidades até onde a lei permite afirmar, e o que os números da lista mais recente mostram nas cidades que acompanhamos.",
+    "en": "Caixa publishes a list of the properties it has for sale, with price, appraisal, discount and sale type. This guide explains what each column says and what it does not, how the sale types work as far as the law lets us say, and what the newest list shows in the cities we follow.",
+    "ru": "Caixa публикует список объектов, которые продаёт: цена, оценка, скидка и форма продажи. Этот гид объясняет, что говорит каждая колонка и чего она не говорит, как устроены формы продажи — в той мере, в какой это можно утверждать по закону, — и что показывает самый свежий список в городах, за которыми мы следим."
+   },
+   "teaser": {
+    "pt": "As modalidades da lista, o preço contra a avaliação e quanto um leilão realmente desconta.",
+    "en": "The list's sale types, price against appraisal and how much an auction really knocks off.",
+    "ru": "Формы продажи в списке, цена против оценки и реальная скидка аукциона."
+   },
+   "sections": [
+    {
+     "h2": {
+      "pt": "O que é a lista da Caixa e de onde vêm os imóveis",
+      "en": "What Caixa's list is and where the properties come from",
+      "ru": "Что такое список Caixa и откуда берутся объекты"
+     },
+     "body": {
+      "pt": [
+       "Quando um financiamento com alienação fiduciária deixa de ser pago, a lei manda consolidar a propriedade em nome do credor e levar o imóvel a leilão público em até 60 dias ([Lei 9.514, arts. 26 e 27](lei-9514)). Se nenhum dos dois leilões atinge o lance mínimo, o credor fica com a livre disponibilidade do imóvel (art. 27, § 5º) e pode vendê-lo depois. A Caixa publica os imóveis que tem à venda numa lista por estado; em número de imóveis, é a maior fonte do nosso catálogo.",
+       "Cada linha do arquivo traz o número do imóvel, UF, cidade, bairro, endereço, preço, valor de avaliação, desconto, se aceita financiamento, uma descrição curta (tipo, áreas, quartos, vagas), a modalidade de venda e o link da página do imóvel no site da Caixa ([lista de imóveis da Caixa](caixa-lista)). Não há coluna de ocupação, de dívidas de condomínio ou de IPTU, nem data de leilão: isso, quando informado, está na página do imóvel, no edital e na matrícula.",
+       "Na lista da Caixa em {list_date}, as {cities_n} cidades que acompanhamos somavam {caixa_n} imóveis.",
+       "A lista muda a cada poucos dias, e um imóvel que some dela não foi necessariamente vendido. No nosso registro das listas, entre 17 de novembro e 17 de dezembro de 2026 houve 20 listas e 6.750 saídas, e 2.575 delas (38%) voltaram já na lista seguinte. Por isso nossas páginas de lote dizem “na lista da Caixa em” uma data, e não “à venda”: a lista prova que o imóvel estava lá naquele dia, não que continua disponível."
+      ],
+      "en": [
+       "When a loan secured by fiduciary sale (alienação fiduciária) goes unpaid, the law has ownership consolidated in the lender's name and the property taken to public auction within 60 days ([Law 9,514, arts. 26 and 27](lei-9514)). If neither of the two auctions reaches the minimum bid, the lender gains free disposal of the property (art. 27, § 5) and may sell it afterwards. Caixa publishes the properties it has for sale in one list per state; by number of properties it is the largest source in our catalogue.",
+       "Each line of the file carries the property number, state, city, district, address, price, appraisal value, discount, whether financing is accepted, a short description (type, areas, bedrooms, parking), the sale type and the link to the property's page on Caixa's site ([Caixa property list](caixa-lista)). There is no column for occupancy, condo or IPTU debts, nor an auction date: where given, those are on the property page, in the edital and in the matrícula.",
+       "In the Caixa list on {list_date}, the {cities_n} cities we follow held {caixa_n} properties.",
+       "The list changes every few days, and a property that drops out of it has not necessarily been sold. In our record of the lists, between 17 November and 17 December 2026 there were 20 lists and 6,750 exits, and 2,575 of them (38%) came back in the very next list. That is why our lot pages say “in the Caixa list on” a date rather than “for sale”: the list proves the property was there that day, not that it is still available."
+      ],
+      "ru": [
+       "Когда кредит под фидуциарное отчуждение (alienação fiduciária) перестают платить, закон предписывает консолидировать собственность на кредитора и выставить объект на публичные торги в течение 60 дней ([Закон 9.514, ст. 26 и 27](lei-9514)). Если ни на одних из двух торгов не набирается минимальная ставка, кредитор получает право свободно распоряжаться объектом (ст. 27, § 5) и может продать его позже. Caixa публикует объекты, которые продаёт, в списке по каждому штату; по числу объектов это крупнейший источник нашего каталога.",
+       "Каждая строка файла содержит номер объекта, штат, город, район, адрес, цену, оценочную стоимость, скидку, допускается ли финансирование, краткое описание (тип, площади, комнаты, парковка), форму продажи и ссылку на страницу объекта на сайте Caixa ([список объектов Caixa](caixa-lista)). Колонок о занятости объекта, долгах по кондоминиуму или IPTU нет, как нет и даты торгов: если эти сведения есть, они на странице объекта, в edital и в matrícula.",
+       "В списке Caixa на {list_date} в {cities_n} городах, за которыми мы следим, было {caixa_n} объектов.",
+       "Список меняется раз в несколько дней, и объект, выпавший из него, не обязательно продан. По нашему учёту списков, с 17 ноября по 17 декабря 2026 года вышло 20 списков и было 6 750 выбытий, и 2 575 из них (38%) вернулись уже в следующем списке. Поэтому наши страницы лотов пишут «в списке Caixa на» такую-то дату, а не «продаётся»: список доказывает, что объект был в нём в тот день, а не что он всё ещё доступен."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "As modalidades que aparecem na lista",
+      "en": "The sale types that appear in the list",
+      "ru": "Формы продажи, которые встречаются в списке"
+     },
+     "block": "caixa_modalities",
+     "body": {
+      "pt": [
+       "Na lista da Caixa em {list_date}, a modalidade mais frequente nas nossas cidades era {top_mod}, com {top_mod_n} imóveis ({top_mod_pct} do total). A tabela abaixo mostra todas as que aparecem, quantos imóveis cada uma tem e quanto o preço pedido representa da avaliação, em mediana.",
+       "Leilão SFI. SFI é o Sistema de Financiamento Imobiliário, criado pela [Lei 9.514](lei-9514), a mesma que regula a alienação fiduciária. Pelo art. 27, o primeiro leilão só aceita lance a partir do valor do imóvel indicado no contrato, ou da base de cálculo do ITBI se ela for maior (art. 24, parágrafo único). No segundo, vale o maior lance que cubra a dívida, as despesas, os prêmios de seguro, os tributos e o condomínio; se ninguém chegar lá, o credor pode, a seu critério, aceitar um lance de pelo menos metade da avaliação (art. 27, § 2º).",
+       "Nos nossos dados, o preço dos imóveis em Leilão SFI fica, em mediana, em {sfi_ratio} da avaliação, muito mais perto dela que nas outras modalidades. Qual dos dois leilões o preço da lista representa, e em que datas cada um acontece, só o edital diz.",
+       "Venda Direta Online, Venda Online e Licitação Aberta. Os nomes não remetem a nenhum procedimento da Lei 9.514. Nessas três modalidades, o preço da lista fica, em mediana, em {direct_ratio} da avaliação; a coluna “Desconto” é a distância entre esse preço e a avaliação.",
+       "Como se dá a proposta em cada uma — prazo, forma de lance, quem vence, pagamento, comissão — está nas regras que a Caixa publica para a modalidade e no edital de cada imóvel. Não reproduzimos essas regras aqui porque não conseguimos conferi-las na fonte oficial na data desta revisão. Leia-as na página do imóvel antes de fazer proposta: o que vale é o edital daquele imóvel, não um resumo."
+      ],
+      "en": [
+       "In the Caixa list on {list_date}, the most common sale type in our cities was {top_mod}, with {top_mod_n} properties ({top_mod_pct} of the total). The table below shows every type that appears, how many properties each has and, as a median, how much the asking price is of the appraisal.",
+       "Leilão SFI. SFI is the Real Estate Financing System created by [Law 9,514](lei-9514), the same law that governs fiduciary sale. Under art. 27, the first auction only accepts bids from the property value stated in the contract, or from the ITBI tax base if that is higher (art. 24, sole paragraph). In the second, the highest bid that covers the debt, expenses, insurance premiums, taxes and condo fees wins; if nobody gets there, the lender may, at its sole discretion, accept a bid of at least half the appraisal (art. 27, § 2).",
+       "In our data, the price of Leilão SFI properties sits, as a median, at {sfi_ratio} of the appraisal, far closer to it than in the other sale types. Which of the two auctions the list price stands for, and on what dates each takes place, only the edital says.",
+       "Venda Direta Online, Venda Online and Licitação Aberta. The names point to no procedure of Law 9,514. In these three types the list price sits, as a median, at {direct_ratio} of the appraisal; the “Desconto” column is the distance between that price and the appraisal.",
+       "How an offer works in each — deadline, form of bid, who wins, payment, commission — is in the rules Caixa publishes for the sale type and in each property's edital. We do not reproduce those rules here because we could not check them at the official source on the date of this review. Read them on the property page before making an offer: what counts is that property's edital, not a summary."
+      ],
+      "ru": [
+       "В списке Caixa на {list_date} самой частой формой продажи в наших городах была {top_mod}: {top_mod_n} объектов ({top_mod_pct} от общего числа). В таблице ниже — все встречающиеся формы, число объектов в каждой и медианное отношение запрашиваемой цены к оценке.",
+       "Leilão SFI. SFI — система ипотечного финансирования (Sistema de Financiamento Imobiliário), созданная [Законом 9.514](lei-9514), тем же, что регулирует фидуциарное отчуждение. По ст. 27 первые торги принимают ставки только от стоимости объекта, указанной в договоре, или от базы налога ITBI, если она выше (ст. 24, единственный параграф). На вторых побеждает наибольшая ставка, покрывающая долг, расходы, страховые премии, налоги и взносы кондоминиума; если до этого никто не дотягивает, кредитор может по своему усмотрению принять ставку не ниже половины оценки (ст. 27, § 2).",
+       "В наших данных цена объектов Leilão SFI составляет, по медиане, {sfi_ratio} от оценки — гораздо ближе к ней, чем в других формах продажи. Какие из двух торгов отражает цена в списке и когда проходят каждые, говорит только edital.",
+       "Venda Direta Online, Venda Online и Licitação Aberta. Эти названия не отсылают ни к одной процедуре Закона 9.514. В этих трёх формах цена в списке составляет, по медиане, {direct_ratio} от оценки; колонка «Desconto» — это расстояние между такой ценой и оценкой.",
+       "Как подаётся предложение в каждой форме — сроки, вид ставки, кто побеждает, оплата, комиссия — написано в правилах, которые Caixa публикует для формы продажи, и в edital каждого объекта. Мы не пересказываем эти правила, потому что на дату этой проверки не смогли сверить их с официальным источником. Прочитайте их на странице объекта до того, как делать предложение: действует edital этого объекта, а не пересказ."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "O preço da lista não é o preço de mercado",
+      "en": "The list price is not the market price",
+      "ru": "Цена в списке — не рыночная цена"
+     },
+     "body": {
+      "pt": [
+       "A lista traz preço e avaliação lado a lado, e o “Desconto” é a distância entre os dois, em porcentagem. Ele compara o preço com um laudo feito para o banco, não com o que o mercado paga. Para isso medimos outra coisa: o que os anúncios pedem perto do imóvel e o que as escrituras registram como pago.",
+       "Em São Paulo, comparamos {study_n} arrematações registradas no ITBI com as vendas comuns do mesmo prédio no mesmo ano: a arrematação mediana saiu {study_median} abaixo do que os vizinhos pagaram ([veja o estudo](@study)). Somando o degrau entre o anúncio e a escritura, um leilão típico em São Paulo termina em cerca de {hammer_ratio} do preço de anúncio.",
+       "Duas ressalvas acompanham esses números. O degrau do leilão foi medido só em São Paulo, a única das nossas cidades cujo registro de ITBI identifica as arrematações. Nas outras, aplicamos esse degrau à distância entre anúncio e escritura medida na própria cidade (São Gonçalo usa a do Rio), por isso o ponto em que um leilão típico termina muda de cidade para cidade. E o ITBI não separa leilão judicial de extrajudicial, então o degrau mistura os dois.",
+       "Nos {rel_n} imóveis da Caixa na lista em {list_date} para os quais nossa estimativa é confiável, o preço pedido mediano equivale a {open_ratio} do preço de anúncio estimado para o imóvel, e {below_pct} deles abrem abaixo do preço em que um leilão típico termina na cidade de cada um.",
+       "{?median_above}Ou seja, o imóvel mediano da lista não está barato para um leilão: abre acima do preço em que um leilão típico termina, mesmo com um desconto grande sobre a avaliação. O que vale olhar são os que ficam abaixo dessa linha, e é o que cada página de lote mostra, com a estimativa e de onde ela vem.",
+       "{?median_below}O imóvel mediano da lista abre abaixo do preço em que um leilão típico termina. Ainda assim, olhe lote a lote: a estimativa tem erro, e parte do desconto pode ser o preço de um problema, como ocupação, dívida ou estado do imóvel."
+      ],
+      "en": [
+       "The list shows price and appraisal side by side, and “Desconto” is the distance between the two, as a percentage. It compares the price with a report made for the bank, not with what the market pays. For that we measure something else: what listings ask near the property and what deeds record as paid.",
+       "In São Paulo we compared {study_n} auction purchases recorded in the ITBI register with ordinary sales in the same building in the same year: the median auction purchase came in {study_median} below what the neighbours paid ([see the study](@study)). Adding the step between asking price and deed, a typical São Paulo auction ends at about {hammer_ratio} of the asking price.",
+       "Two caveats travel with these figures. The auction step was measured only in São Paulo, the one city of ours whose ITBI register identifies auction purchases. Elsewhere we apply that step to the gap between asking price and deed measured in the city itself (São Gonçalo uses Rio's), so the point where a typical auction ends differs from city to city. And ITBI does not separate court from out-of-court auctions, so the step mixes the two.",
+       "Across the {rel_n} Caixa properties in the list on {list_date} for which our estimate is reliable, the median asking price is {open_ratio} of the estimated listing price for the property, and {below_pct} of them open below the price at which a typical auction ends in their city.",
+       "{?median_above}In other words, the median property in the list is not cheap for an auction: it opens above the price at which a typical auction ends, even with a large discount on the appraisal. The ones worth a look are those below that line, which is what each lot page shows, with the estimate and where it comes from.",
+       "{?median_below}The median property in the list opens below the price at which a typical auction ends. Still, look lot by lot: the estimate has an error, and part of the discount may be the price of a problem such as occupancy, debt or the property's condition."
+      ],
+      "ru": [
+       "В списке цена и оценка стоят рядом, а «Desconto» — это разница между ними в процентах. Она сравнивает цену с отчётом оценщика, сделанным для банка, а не с тем, что платит рынок. Для этого мы измеряем другое: что просят в объявлениях рядом с объектом и что записано как уплаченное в сделках.",
+       "В Сан-Паулу мы сравнили {study_n} покупок на аукционах из реестра налога ITBI с обычными продажами в том же доме в тот же год: медианная покупка на аукционе прошла на {study_median} дешевле, чем заплатили соседи ([см. исследование](@study)). Если добавить ступень между ценой объявления и сделкой, типичный аукцион в Сан-Паулу заканчивается примерно на {hammer_ratio} от цены объявления.",
+       "К этим цифрам прилагаются две оговорки. Ступень аукциона измерена только в Сан-Паулу — единственном из наших городов, где реестр ITBI выделяет покупки на аукционах. В остальных мы применяем её к разнице между ценой объявления и сделки, измеренной в самом городе (Сан-Гонсалу берёт разницу Рио), поэтому точка, где заканчивается типичный аукцион, в каждом городе своя. И ITBI не разделяет судебные и внесудебные торги, так что ступень смешивает оба вида.",
+       "Среди {rel_n} объектов Caixa в списке на {list_date}, для которых наша оценка надёжна, медианная запрашиваемая цена равна {open_ratio} от оценочной цены объявления для объекта, и {below_pct} из них стартуют ниже цены, на которой заканчивается типичный аукцион в их городе.",
+       "{?median_above}Иначе говоря, медианный объект списка не дёшев для аукциона: он стартует выше цены, на которой заканчивается типичный аукцион, даже при большой скидке от оценки. Смотреть стоит на те, что ниже этой линии, — это и показывает каждая страница лота вместе с оценкой и её происхождением.",
+       "{?median_below}Медианный объект списка стартует ниже цены, на которой заканчивается типичный аукцион. И всё же смотрите каждый лот отдельно: у оценки есть погрешность, а часть скидки может быть ценой проблемы — занятости, долга или состояния объекта."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "Passo a passo antes de fazer proposta",
+      "en": "Step by step before making an offer",
+      "ru": "Пошагово, прежде чем делать предложение"
+     },
+     "steps": true,
+     "body": {
+      "pt": [
+       "Abra a página do imóvel pelo link da lista e anote a modalidade, os prazos e as condições de pagamento.",
+       "Leia inteiros o edital ou as regras da venda: forma de lance, prazo para pagar, comissão de leiloeiro quando houver, quem paga as despesas e o que acontece se você desistir.",
+       "Tire a matrícula atualizada no cartório de registro de imóveis. A consolidação da propriedade em nome do credor é averbada nela ([Lei 9.514, art. 26, § 7º](lei-9514)), e é nela que aparecem os ônus registrados sobre o imóvel.",
+       "Descubra se o imóvel está ocupado e quem cuida da desocupação ([guia sobre imóvel ocupado](@ocupado)).",
+       "Pergunte ao condomínio e à prefeitura quanto há de dívida e veja no edital quem paga ([guia sobre dívidas de condomínio e IPTU](@dividas)).",
+       "Some o custo de entrada: preço, ITBI da prefeitura, escritura e registro, e a comissão quando houver. A página de cada lote faz essa conta com a alíquota de ITBI da cidade.",
+       "Compare o preço com o mercado, não com a avaliação. Um lote que só parece barato frente à avaliação não é barato."
+      ],
+      "en": [
+       "Open the property page from the list's link and note the sale type, the deadlines and the payment terms.",
+       "Read the whole edital or sale rules: form of bid, deadline to pay, auctioneer's commission where there is one, who pays the expenses and what happens if you withdraw.",
+       "Get an up-to-date matrícula from the property registry. The consolidation of ownership in the lender's name is annotated there ([Law 9,514, art. 26, § 7](lei-9514)), and it is there that the encumbrances registered on the property appear.",
+       "Find out whether the property is occupied and who handles the eviction ([guide to occupied property](@ocupado)).",
+       "Ask the condominium and the city hall how much is owed and check in the edital who pays ([guide to condo and IPTU debts](@dividas)).",
+       "Add up the entry cost: price, the city's ITBI, deed and registration, and the commission where there is one. Each lot page does this sum with the city's ITBI rate.",
+       "Compare the price with the market, not with the appraisal. A lot that only looks cheap against the appraisal is not cheap."
+      ],
+      "ru": [
+       "Откройте страницу объекта по ссылке из списка и запишите форму продажи, сроки и условия оплаты.",
+       "Прочитайте целиком edital или правила продажи: вид ставки, срок оплаты, комиссия аукциониста, если она есть, кто оплачивает расходы и что будет, если вы откажетесь.",
+       "Закажите свежую выписку (matrícula) в реестре недвижимости. Консолидация собственности на кредитора отмечается в ней ([Закон 9.514, ст. 26, § 7](lei-9514)), и именно там видны зарегистрированные обременения объекта.",
+       "Выясните, занят ли объект и кто занимается выселением ([гид о занятом объекте](@ocupado)).",
+       "Спросите у кондоминиума и в мэрии, сколько долгов, и проверьте в edital, кто их платит ([гид о долгах по кондоминиуму и IPTU](@dividas)).",
+       "Сложите стоимость входа: цена, ITBI мэрии, нотариальный акт и регистрация, плюс комиссия, если она есть. Страница каждого лота делает этот расчёт по ставке ITBI города.",
+       "Сравнивайте цену с рынком, а не с оценкой. Лот, который выглядит дешёвым только относительно оценки, не дешёв."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "Onde estão os imóveis da Caixa nas nossas cidades",
+      "en": "Where Caixa's properties are in our cities",
+      "ru": "Где объекты Caixa в наших городах"
+     },
+     "block": "caixa_cities",
+     "body": {
+      "pt": [
+       "A tabela soma, por cidade, os imóveis da Caixa na lista mais recente e mostra quanto deles está em Venda Direta Online, quanto o preço representa da avaliação fora do Leilão SFI (Venda Direta Online, Venda Online e Licitação Aberta) e quais bairros concentram mais imóveis. Cada página de cidade tem o bloco “Novos na lista da Caixa”, com os que entraram nos últimos dias, e a de cada bairro lista os lotes com a nossa estimativa."
+      ],
+      "en": [
+       "The table adds up, by city, the Caixa properties in the newest list and shows how many are in Venda Direta Online, how much the price is of the appraisal outside Leilão SFI (Venda Direta Online, Venda Online and Licitação Aberta) and which districts hold the most. Each city page has the “New in the Caixa list” block with those added in the last few days, and each district page lists its lots with our estimate."
+      ],
+      "ru": [
+       "Таблица суммирует по городам объекты Caixa в самом свежем списке и показывает, сколько из них в Venda Direta Online, какую долю оценки составляет цена вне Leilão SFI (Venda Direta Online, Venda Online и Licitação Aberta) и в каких районах объектов больше всего. На странице каждого города есть блок «Новые в списке Caixa» с объектами последних дней, а на странице каждого района — его лоты с нашей оценкой."
+      ]
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "pt": "O desconto da lista da Caixa é desconto sobre o preço de mercado?",
+      "en": "Is the discount in Caixa's list a discount on the market price?",
+      "ru": "Скидка в списке Caixa — это скидка от рыночной цены?"
+     },
+     "a": {
+      "pt": "Não. É a distância entre o preço e a avaliação feita para o banco. Em São Paulo, medimos que um leilão típico termina em cerca de {hammer_ratio} do preço de anúncio; um desconto grande sobre a avaliação não diz, sozinho, se o preço está abaixo disso.",
+      "en": "No. It is the distance between the price and the appraisal made for the bank. In São Paulo we measured that a typical auction ends at about {hammer_ratio} of the asking price; a large discount on the appraisal does not by itself say whether the price is below that.",
+      "ru": "Нет. Это разница между ценой и оценкой, сделанной для банка. В Сан-Паулу мы измерили, что типичный аукцион заканчивается примерно на {hammer_ratio} от цены объявления; большая скидка от оценки сама по себе не говорит, ниже ли цена этого уровня."
+     }
+    },
+    {
+     "q": {
+      "pt": "Dá para comprar com financiamento?",
+      "en": "Can I buy with financing?",
+      "ru": "Можно ли купить в кредит?"
+     },
+     "a": {
+      "pt": "A lista tem uma coluna “Financiamento”, com Sim ou Não para cada imóvel ([lista da Caixa](caixa-lista)). Entrada, uso do FGTS, prazos e documentos dependem das regras da venda e do edital daquele imóvel.",
+      "en": "The list has a “Financiamento” column with Sim (yes) or Não (no) for each property ([Caixa list](caixa-lista)). Down payment, use of FGTS, terms and documents depend on the sale rules and on that property's edital.",
+      "ru": "В списке есть колонка «Financiamento» со значением Sim (да) или Não (нет) для каждого объекта ([список Caixa](caixa-lista)). Первый взнос, использование FGTS, сроки и документы зависят от правил продажи и edital этого объекта."
+     }
+    },
+    {
+     "q": {
+      "pt": "Se o imóvel saiu da lista, ele foi vendido?",
+      "en": "If a property left the list, was it sold?",
+      "ru": "Если объект пропал из списка, он продан?"
+     },
+     "a": {
+      "pt": "Não necessariamente. Entre 17 de novembro e 17 de dezembro de 2026, 38% das saídas que registramos voltaram já na lista seguinte. Sem um resultado publicado, ausência na lista não é venda.",
+      "en": "Not necessarily. Between 17 November and 17 December 2026, 38% of the exits we recorded came back in the very next list. Without a published result, absence from the list is not a sale.",
+      "ru": "Не обязательно. С 17 ноября по 17 декабря 2026 года 38% зафиксированных нами выбытий вернулись уже в следующем списке. Без опубликованного результата отсутствие в списке — не продажа."
+     }
+    },
+    {
+     "q": {
+      "pt": "Quem arremata em Leilão SFI fica com a dívida do antigo dono?",
+      "en": "Does the buyer at a Leilão SFI take on the former owner's debt?",
+      "ru": "Переходит ли к покупателю на Leilão SFI долг прежнего владельца?"
+     },
+     "a": {
+      "pt": "A lei usa a dívida para fixar o lance mínimo do segundo leilão ([Lei 9.514, art. 27, § 2º](lei-9514)); isso não passa o financiamento para quem compra. Impostos e condomínio são do antigo devedor até o credor ser imitido na posse (art. 27, § 8º), mas a dívida de condomínio acompanha a unidade ([Código Civil, art. 1.345](cc)). Leia no edital quem quita o quê.",
+      "en": "The law uses the debt to set the second auction's minimum bid ([Law 9,514, art. 27, § 2](lei-9514)); that does not pass the loan on to the buyer. Taxes and condo fees are the former borrower's until the lender takes possession (art. 27, § 8), but condo debt follows the unit ([Civil Code, art. 1,345](cc)). Read in the edital who settles what.",
+      "ru": "Закон использует долг, чтобы установить минимальную ставку вторых торгов ([Закон 9.514, ст. 27, § 2](lei-9514)); это не переводит кредит на покупателя. Налоги и взносы кондоминиума лежат на прежнем заёмщике до вступления кредитора во владение (ст. 27, § 8), но долг перед кондоминиумом следует за квартирой ([Гражданский кодекс, ст. 1.345](cc)). Читайте в edital, кто что гасит."
+     }
+    },
+    {
+     "q": {
+      "pt": "A lista diz se o imóvel está ocupado?",
+      "en": "Does the list say whether the property is occupied?",
+      "ru": "Указано ли в списке, занят ли объект?"
+     },
+     "a": {
+      "pt": "Não. O arquivo não tem coluna de ocupação. Veja a página do imóvel e o edital, e leia o [guia sobre imóvel ocupado](@ocupado).",
+      "en": "No. The file has no occupancy column. Check the property page and the edital, and read the [guide to occupied property](@ocupado).",
+      "ru": "Нет. В файле нет колонки о занятости. Смотрите страницу объекта и edital и прочитайте [гид о занятом объекте](@ocupado)."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "id": "lei-9514",
+     "label": {
+      "pt": "Lei nº 9.514/1997 (Sistema de Financiamento Imobiliário e alienação fiduciária), texto compilado — Planalto",
+      "en": "Law 9,514/1997 (Real Estate Financing System and fiduciary sale), consolidated text — Planalto",
+      "ru": "Закон № 9.514/1997 (система ипотечного финансирования и фидуциарное отчуждение), сводный текст — Planalto"
+     },
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "cc",
+     "label": {
+      "pt": "Código Civil (Lei nº 10.406/2002), art. 1.345 — Planalto",
+      "en": "Civil Code (Law 10,406/2002), art. 1,345 — Planalto",
+      "ru": "Гражданский кодекс (Закон № 10.406/2002), ст. 1.345 — Planalto"
+     },
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "caixa-lista",
+     "label": {
+      "pt": "Lista de imóveis da Caixa, arquivo CSV por estado (exemplo: RJ)",
+      "en": "Caixa property list, one CSV file per state (example: RJ)",
+      "ru": "Список объектов Caixa, CSV-файл по штату (пример: RJ)"
+     },
+     "url": "https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_RJ.csv",
+     "observed_at": "2026-08-24"
+    }
+   ]
+  },
+  {
+   "id": "dividas",
+   "slug": "dividas-de-condominio-e-iptu-em-leilao",
+   "reviewed_at": "2026-12-26",
+   "title": {
+    "pt": "Dívidas de condomínio e IPTU em leilão: quem paga?",
+    "en": "Condo fees and IPTU debts at auction: who pays?",
+    "ru": "Долги по кондоминиуму и IPTU на торгах: кто платит?"
+   },
+   "description": {
+    "pt": "Leilão judicial ou venda do banco, imposto ou condomínio: o que dizem o CTN, o CPC, o Código Civil, a Lei 9.514 e o STJ, com o link de cada regra.",
+    "en": "Court auction or bank sale, tax or condo fees: what the CTN, the CPC, the Civil Code, Law 9,514 and the STJ say, with a link to each rule.",
+    "ru": "Судебные торги или продажа банком, налог или кондоминиум: что говорят CTN, CPC, Гражданский кодекс, Закон 9.514 и STJ — со ссылкой на каждую норму."
+   },
+   "h1": {
+    "pt": "Dívidas de condomínio e IPTU em imóvel de leilão: quem paga?",
+    "en": "Condo and IPTU debts on an auction property: who pays?",
+    "ru": "Долги по кондоминиуму и IPTU у объекта с торгов: кто платит?"
+   },
+   "lede": {
+    "pt": "A resposta depende de duas perguntas: a venda é judicial ou extrajudicial? A dívida é de imposto ou de condomínio? Este guia separa as quatro combinações e dá o link da regra de cada uma.",
+    "en": "The answer depends on two questions: is the sale judicial or out of court? Is the debt a tax or a condo fee? This guide separates the four combinations and links the rule for each.",
+    "ru": "Ответ зависит от двух вопросов: продажа судебная или внесудебная? Долг налоговый или перед кондоминиумом? Этот гид разбирает четыре сочетания и даёт ссылку на норму для каждого."
+   },
+   "teaser": {
+    "pt": "Leilão judicial ou venda do banco, imposto ou condomínio: as quatro combinações e a regra de cada uma.",
+    "en": "Court auction or bank sale, tax or condo fees: the four combinations and the rule for each.",
+    "ru": "Судебные торги или продажа банком, налог или кондоминиум: четыре сочетания и норма для каждого."
+   },
+   "sections": [
+    {
+     "h2": {
+      "pt": "Primeiro: que tipo de venda é",
+      "en": "First: what kind of sale it is",
+      "ru": "Сначала: что это за продажа"
+     },
+     "block": "sale_forms",
+     "body": {
+      "pt": [
+       "Leilão judicial é a venda feita dentro de um processo, por ordem do juiz, para pagar um credor; o Código de Processo Civil regula o edital, o pagamento e a entrega do bem ([CPC, arts. 886, 892 e 901](cpc)). Venda extrajudicial é a que o credor faz sem processo. Nos imóveis financiados com alienação fiduciária, são os leilões da [Lei 9.514](lei-9514) e, quando eles não vendem, as vendas que o banco faz depois.",
+       "A lista da Caixa é extrajudicial. Nosso catálogo também traz leilões judiciais publicados em outros sites; na página de cada lote, o campo “leilão” diz se ele é judicial ou de banco.",
+       "Na lista da Caixa em {list_date} havia {caixa_n} imóveis nas nossas cidades, e o catálogo tinha {jud_n} lotes de leilão judicial. A tabela mostra a divisão por cidade."
+      ],
+      "en": [
+       "A court auction is a sale made within a lawsuit, by order of the judge, to pay a creditor; the Code of Civil Procedure governs the edital, payment and delivery of the property ([CPC, arts. 886, 892 and 901](cpc)). An out-of-court sale is one the creditor makes without a lawsuit. For properties financed with fiduciary sale, these are the auctions of [Law 9,514](lei-9514) and, when they do not sell, the sales the bank makes afterwards.",
+       "Caixa's list is out of court. Our catalogue also carries court auctions published on other sites; on each lot page, the “auction” field says whether it is a court or a bank sale.",
+       "In the Caixa list on {list_date} there were {caixa_n} properties in our cities, and the catalogue held {jud_n} court-auction lots. The table shows the split by city."
+      ],
+      "ru": [
+       "Судебные торги — это продажа в рамках судебного дела по распоряжению судьи, чтобы расплатиться с кредитором; Гражданский процессуальный кодекс регулирует edital, оплату и передачу объекта ([CPC, ст. 886, 892 и 901](cpc)). Внесудебная продажа — та, которую кредитор проводит без суда. Для объектов, купленных в кредит под фидуциарное отчуждение, это торги по [Закону 9.514](lei-9514), а если на них объект не продан, — последующие продажи банка.",
+       "Список Caixa — внесудебный. В нашем каталоге есть и судебные торги, опубликованные на других сайтах; на странице каждого лота поле «торги» говорит, судебные они или банковские.",
+       "В списке Caixa на {list_date} в наших городах было {caixa_n} объектов, а в каталоге — {jud_n} лотов судебных торгов. Таблица показывает разбивку по городам."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "IPTU em leilão judicial: a dívida sai do preço",
+      "en": "IPTU at a court auction: the debt comes out of the price",
+      "ru": "IPTU на судебных торгах: долг гасится из цены"
+     },
+     "body": {
+      "pt": [
+       "O Código Tributário Nacional diz que os impostos sobre a propriedade do imóvel, como o IPTU, as taxas pelos serviços ligados a ele e as contribuições de melhoria passam para quem adquire, salvo se o título provar a quitação. Na arrematação em hasta pública, porém, essa sub-rogação ocorre “sobre o respectivo preço” ([CTN, art. 130, parágrafo único](ctn)). Na prática, o fisco cobra a dívida anterior sobre o valor pago no leilão, e não do arrematante.",
+       "E se o edital disser que o arrematante paga? O STJ decidiu, em recurso repetitivo, que essa cláusula é inválida para os débitos tributários que já incidiam sobre o imóvel na data da alienação ([Tema 1134](stj-1134), julgado em 9 de outubro de 2024). Por modulação, a tese vale para editais publicados depois da ata do julgamento; para ações judiciais e pedidos administrativos que já estavam pendentes, ela se aplica de imediato.",
+       "Duas ressalvas. A regra cobre tributos (IPTU, taxas ligadas ao imóvel, contribuição de melhoria), não condomínio. E o Tema 1134 interpreta a regra da arrematação em hasta pública; se ela alcança também a venda extrajudicial de um banco, a tese não diz. Nesse caso, leia o edital."
+      ],
+      "en": [
+       "The National Tax Code says that taxes on owning the property, such as IPTU, fees for services tied to it and betterment levies pass to whoever acquires it, unless the title proves they were paid. In a purchase at public auction (hasta pública), however, that transfer happens “on the respective price” ([CTN, art. 130, sole paragraph](ctn)). In practice, the tax authority collects the earlier debt from the amount paid at the auction, not from the buyer.",
+       "And if the edital says the buyer pays? The STJ ruled, in a repetitive appeal, that such a clause is invalid for tax debts that already weighed on the property on the date of sale ([Theme 1134](stj-1134), decided on 9 October 2024). Under the modulation, the thesis applies to editais published after the judgment's minutes; for lawsuits and administrative requests already pending, it applies at once.",
+       "Two caveats. The rule covers taxes (IPTU, fees tied to the property, betterment levies), not condo fees. And Theme 1134 interprets the rule on purchases at public auction; whether it also reaches a bank's out-of-court sale, the thesis does not say. In that case, read the edital."
+      ],
+      "ru": [
+       "Национальный налоговый кодекс говорит, что налоги на владение недвижимостью, такие как IPTU, сборы за связанные с ней услуги и взносы на благоустройство переходят к приобретателю, если в правоустанавливающем документе нет доказательства их уплаты. Но при покупке на публичных торгах (hasta pública) этот переход происходит «на соответствующую цену» ([CTN, ст. 130, единственный параграф](ctn)). На практике налоговый орган взыскивает прежний долг из суммы, уплаченной на торгах, а не с покупателя.",
+       "А если в edital написано, что платит покупатель? STJ решил в порядке повторяющегося спора, что такое условие недействительно в отношении налоговых долгов, которые уже лежали на объекте на дату продажи ([тема 1134](stj-1134), решение от 9 октября 2024 года). По модуляции эффектов тезис применяется к edital, опубликованным после протокола заседания; к уже рассматриваемым искам и административным заявлениям он применяется сразу.",
+       "Две оговорки. Правило касается налогов (IPTU, сборы, связанные с объектом, взносы на благоустройство), а не кондоминиума. И тема 1134 толкует норму о покупке на публичных торгах; распространяется ли она на внесудебную продажу банком, тезис не говорит. В этом случае читайте edital."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "Condomínio em leilão judicial: sai do preço, salvo aviso no edital",
+      "en": "Condo fees at a court auction: out of the price, unless the edital warns",
+      "ru": "Кондоминиум на судебных торгах: из цены, если edital не предупреждает"
+     },
+     "body": {
+      "pt": [
+       "O Código de Processo Civil determina que, na alienação, os créditos que recaem sobre o bem, “inclusive os de natureza propter rem”, se sub-roguem sobre o preço, observada a ordem de preferência ([CPC, art. 908, § 1º](cpc)). A dívida de condomínio é desse tipo: o Código Civil faz quem adquire a unidade responder pelos débitos do antigo dono com o condomínio, inclusive multas e juros ([art. 1.345](cc)).",
+       "Mas o edital conta. Em agosto de 2026, a Terceira Turma do STJ confirmou que o arrematante responde por débitos condominiais anteriores quando houver advertência expressa no edital ou ciência inequívoca da dívida; sem isso, prevalece a sub-rogação sobre o preço ([AgInt nos EDcl no REsp 2.186.003/SP](stj-2186003)). É uma decisão de turma que aplica a jurisprudência do tribunal, não uma tese de recurso repetitivo como a do IPTU.",
+       "Por isso, num leilão judicial, procure no edital a menção a ônus e dívidas: o CPC exige que ele mencione “ônus, recurso ou processo pendente” sobre o bem ([art. 886, VI](cpc)). Se o edital avisa a dívida de condomínio e a põe a cargo do arrematante, conte com ela no seu preço."
+      ],
+      "en": [
+       "The Code of Civil Procedure provides that, on a sale, the claims that weigh on the property, “including those of a propter rem nature”, transfer to the price, following the order of preference ([CPC, art. 908, § 1](cpc)). Condo debt is of that kind: the Civil Code makes whoever acquires the unit answer for the former owner's debts to the condominium, fines and interest included ([art. 1,345](cc)).",
+       "But the edital matters. In August 2026 the STJ's Third Panel confirmed that the buyer answers for earlier condo debts when the edital gives an express warning or the buyer had unequivocal knowledge of the debt; without that, transfer to the price prevails ([AgInt nos EDcl no REsp 2,186,003/SP](stj-2186003)). It is a panel decision applying the court's case law, not a repetitive-appeal thesis like the IPTU one.",
+       "So at a court auction, look in the edital for the mention of encumbrances and debts: the CPC requires it to mention any “encumbrance, appeal or pending lawsuit” on the property ([art. 886, VI](cpc)). If the edital discloses the condo debt and puts it on the buyer, count it in your price."
+      ],
+      "ru": [
+       "Гражданский процессуальный кодекс устанавливает, что при продаже требования, лежащие на объекте, «в том числе вещного характера (propter rem)», переходят на цену с соблюдением очерёдности ([CPC, ст. 908, § 1](cpc)). Долг перед кондоминиумом именно такой: Гражданский кодекс возлагает на приобретателя квартиры ответственность по долгам прежнего владельца перед кондоминиумом, включая штрафы и проценты ([ст. 1.345](cc)).",
+       "Но edital имеет значение. В августе 2026 года Третья коллегия STJ подтвердила, что покупатель отвечает за прежние долги перед кондоминиумом, если в edital есть прямое предупреждение или он несомненно знал о долге; без этого действует переход долга на цену ([AgInt nos EDcl no REsp 2.186.003/SP](stj-2186003)). Это решение коллегии, применяющее практику суда, а не тезис повторяющегося спора, как с IPTU.",
+       "Поэтому на судебных торгах ищите в edital упоминание обременений и долгов: CPC требует, чтобы в нём были указаны «обременения, жалобы или незавершённые дела» по объекту ([ст. 886, VI](cpc)). Если edital сообщает о долге перед кондоминиумом и возлагает его на покупателя, закладывайте его в свою цену."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "Na venda da Caixa e nos leilões da Lei 9.514",
+      "en": "In Caixa's sales and the auctions of Law 9,514",
+      "ru": "При продаже Caixa и на торгах по Закону 9.514"
+     },
+     "body": {
+      "pt": [
+       "Aqui não há processo judicial, e o art. 908 do CPC, que trata do dinheiro da execução, não é a regra de partida. A [Lei 9.514](lei-9514) diz que o antigo devedor responde pelos impostos, taxas, contribuições condominiais e demais encargos do imóvel até a data em que o credor é imitido na posse (art. 27, § 8º). O lance mínimo do segundo leilão já inclui a dívida, as despesas, os tributos e o condomínio (art. 27, § 2º), mas isso define quanto o credor aceita, não quem paga o condomínio atrasado depois da venda.",
+       "Para quem compra, o ponto de partida é o Código Civil: quem adquire a unidade responde pelos débitos do alienante com o condomínio ([art. 1.345](cc)). Na prática, o que decide a sua conta é se o edital ou as regras da venda põem alguma dívida anterior a cargo do vendedor, e até que valor. Não reproduzimos regras da Caixa porque não conseguimos conferi-las na fonte oficial na data desta revisão: leia a parte de despesas do edital do imóvel que você quer comprar.",
+       "O IPTU segue a regra geral do CTN: os impostos sobre o imóvel passam ao adquirente, salvo se o título provar a quitação ([art. 130, caput](ctn)). A exceção do parágrafo único fala de arrematação em hasta pública, e foi sobre ela que o STJ firmou a tese. Antes de propor, consulte na prefeitura a situação fiscal do imóvel."
+      ],
+      "en": [
+       "There is no lawsuit here, and art. 908 of the CPC, which deals with the money of an enforcement, is not the starting rule. [Law 9,514](lei-9514) says the former borrower answers for the property's taxes, fees, condo contributions and other charges until the date the lender takes possession (art. 27, § 8). The second auction's minimum bid already includes the debt, expenses, taxes and condo fees (art. 27, § 2), but that sets how much the lender accepts, not who pays overdue condo fees after the sale.",
+       "For the buyer, the starting point is the Civil Code: whoever acquires the unit answers for the seller's debts to the condominium ([art. 1,345](cc)). In practice, what decides your sum is whether the edital or the sale rules put any earlier debt on the seller, and up to what amount. We do not reproduce Caixa's rules because we could not check them at the official source on the date of this review: read the expenses part of the edital of the property you want to buy.",
+       "IPTU follows the CTN's general rule: taxes on the property pass to the acquirer unless the title proves they were paid ([art. 130, caput](ctn)). The exception in the sole paragraph speaks of purchases at public auction, and that is what the STJ thesis was set on. Before making an offer, check the property's tax status with the city hall."
+      ],
+      "ru": [
+       "Здесь нет судебного дела, и ст. 908 CPC, которая касается денег, полученных при исполнении, — не исходная норма. [Закон 9.514](lei-9514) говорит, что прежний заёмщик отвечает за налоги, сборы, взносы кондоминиума и прочие платежи по объекту до даты вступления кредитора во владение (ст. 27, § 8). Минимальная ставка вторых торгов уже включает долг, расходы, налоги и кондоминиум (ст. 27, § 2), но это определяет, сколько готов принять кредитор, а не кто платит просроченные взносы кондоминиума после продажи.",
+       "Для покупателя исходная точка — Гражданский кодекс: приобретатель квартиры отвечает по долгам продавца перед кондоминиумом ([ст. 1.345](cc)). На практике ваш расчёт решает то, возлагают ли edital или правила продажи какие-то прежние долги на продавца и в каком размере. Мы не пересказываем правила Caixa, потому что на дату этой проверки не смогли сверить их с официальным источником: прочитайте раздел о расходах в edital того объекта, который хотите купить.",
+       "IPTU подчиняется общему правилу CTN: налоги на объект переходят к приобретателю, если в документе нет доказательства их уплаты ([ст. 130, основная часть](ctn)). Исключение в единственном параграфе говорит о покупке на публичных торгах, и именно по нему STJ сформулировал тезис. Прежде чем делать предложение, узнайте в мэрии налоговое положение объекта."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "As quatro combinações, uma linha cada",
+      "en": "The four combinations, one line each",
+      "ru": "Четыре сочетания, по строке на каждое"
+     },
+     "steps": true,
+     "body": {
+      "pt": [
+       "Leilão judicial e IPTU: sai do preço ([CTN, art. 130, parágrafo único](ctn)); a cláusula do edital em contrário é inválida para editais publicados depois do [Tema 1134](stj-1134).",
+       "Leilão judicial e condomínio: sai do preço ([CPC, art. 908, § 1º](cpc)), salvo advertência expressa no edital ou ciência inequívoca da dívida ([STJ, REsp 2.186.003](stj-2186003)).",
+       "Venda do banco e IPTU: pela regra geral, passa ao adquirente, salvo prova de quitação ([CTN, art. 130](ctn)); leia o edital.",
+       "Venda do banco e condomínio: quem adquire a unidade responde ([Código Civil, art. 1.345](cc)), salvo o que o edital puser a cargo do vendedor."
+      ],
+      "en": [
+       "Court auction and IPTU: out of the price ([CTN, art. 130, sole paragraph](ctn)); an edital clause saying otherwise is invalid for editais published after [Theme 1134](stj-1134).",
+       "Court auction and condo fees: out of the price ([CPC, art. 908, § 1](cpc)), unless the edital gives an express warning or the buyer had unequivocal knowledge of the debt ([STJ, REsp 2,186,003](stj-2186003)).",
+       "Bank sale and IPTU: under the general rule it passes to the acquirer unless payment is proven ([CTN, art. 130](ctn)); read the edital.",
+       "Bank sale and condo fees: whoever acquires the unit answers ([Civil Code, art. 1,345](cc)), except what the edital puts on the seller."
+      ],
+      "ru": [
+       "Судебные торги и IPTU: из цены ([CTN, ст. 130, единственный параграф](ctn)); условие edital об обратном недействительно для edital, опубликованных после [темы 1134](stj-1134).",
+       "Судебные торги и кондоминиум: из цены ([CPC, ст. 908, § 1](cpc)), если в edital нет прямого предупреждения и покупатель несомненно не знал о долге ([STJ, REsp 2.186.003](stj-2186003)).",
+       "Продажа банком и IPTU: по общему правилу переходит к приобретателю, если уплата не доказана ([CTN, ст. 130](ctn)); читайте edital.",
+       "Продажа банком и кондоминиум: отвечает приобретатель квартиры ([Гражданский кодекс, ст. 1.345](cc)), кроме того, что edital возлагает на продавца."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "Como medir a dívida antes do lance",
+      "en": "How to size the debt before bidding",
+      "ru": "Как оценить долг до ставки"
+     },
+     "steps": true,
+     "body": {
+      "pt": [
+       "Consulte na prefeitura a situação fiscal do imóvel: IPTU e taxas em aberto.",
+       "Peça ao síndico ou à administradora a posição de débitos da unidade. O valor cresce todo mês com multa e juros, então anote a data de referência.",
+       "Leia no edital a parte de despesas e a menção a ônus; num leilão judicial, consulte também o processo.",
+       "Confira a matrícula: é nela que aparecem os ônus registrados sobre o imóvel.",
+       "Some ao custo de entrada a dívida que pode ficar com você e compare o total com o preço real estimado na página do lote. Se a margem desaparece, o lote não é barato."
+      ],
+      "en": [
+       "Check the property's tax status with the city hall: unpaid IPTU and fees.",
+       "Ask the building manager or administrator for the unit's statement of debts. The amount grows every month with fines and interest, so note the reference date.",
+       "Read the expenses part of the edital and the mention of encumbrances; at a court auction, also look at the lawsuit.",
+       "Check the matrícula: that is where the encumbrances registered on the property appear.",
+       "Add the debt that may fall to you to the entry cost and compare the total with the estimated real price on the lot page. If the margin disappears, the lot is not cheap."
+      ],
+      "ru": [
+       "Узнайте в мэрии налоговое положение объекта: неоплаченный IPTU и сборы.",
+       "Запросите у управляющего или управляющей компании справку о долгах квартиры. Сумма растёт каждый месяц за счёт штрафов и процентов, поэтому запишите дату, на которую она дана.",
+       "Прочитайте в edital раздел о расходах и упоминание обременений; на судебных торгах посмотрите и материалы дела.",
+       "Проверьте matrícula: именно там видны зарегистрированные обременения объекта.",
+       "Прибавьте долг, который может остаться за вами, к стоимости входа и сравните итог с оценкой реальной цены на странице лота. Если запас исчезает, лот не дешёв."
+      ]
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "pt": "O edital pode me obrigar a pagar o IPTU atrasado num leilão judicial?",
+      "en": "Can the edital make me pay overdue IPTU at a court auction?",
+      "ru": "Может ли edital обязать меня заплатить просроченный IPTU на судебных торгах?"
+     },
+     "a": {
+      "pt": "Para editais publicados depois da ata de julgamento do Tema 1134 do STJ (outubro de 2024), não: a cláusula que põe no arrematante os tributos que já incidiam na data da alienação é inválida ([Tema 1134](stj-1134)). Para editais anteriores, vale a modulação descrita acima; consulte um advogado.",
+      "en": "For editais published after the minutes of the STJ's Theme 1134 judgment (October 2024), no: a clause putting on the buyer the taxes already due on the date of sale is invalid ([Theme 1134](stj-1134)). For earlier editais, the modulation described above applies; consult a lawyer.",
+      "ru": "Для edital, опубликованных после протокола решения STJ по теме 1134 (октябрь 2024 года), нет: условие, возлагающее на покупателя налоги, начисленные до даты продажи, недействительно ([тема 1134](stj-1134)). Для более ранних edital действует описанная выше модуляция; обратитесь к юристу."
+     }
+    },
+    {
+     "q": {
+      "pt": "E a dívida de condomínio num leilão judicial?",
+      "en": "What about condo debt at a court auction?",
+      "ru": "А долг перед кондоминиумом на судебных торгах?"
+     },
+     "a": {
+      "pt": "Em regra, sai do preço ([CPC, art. 908, § 1º](cpc)). Se o edital advertir expressamente que ela fica com o arrematante, ou se ele sabia da dívida de forma inequívoca, a Terceira Turma do STJ decidiu que ela é dele ([REsp 2.186.003](stj-2186003)).",
+      "en": "As a rule it comes out of the price ([CPC, art. 908, § 1](cpc)). If the edital expressly warns that it stays with the buyer, or the buyer unequivocally knew of the debt, the STJ's Third Panel ruled that it is the buyer's ([REsp 2,186,003](stj-2186003)).",
+      "ru": "Как правило, он гасится из цены ([CPC, ст. 908, § 1](cpc)). Если edital прямо предупреждает, что долг остаётся за покупателем, или покупатель несомненно знал о нём, Третья коллегия STJ решила, что долг его ([REsp 2.186.003](stj-2186003))."
+     }
+    },
+    {
+     "q": {
+      "pt": "Comprei da Caixa numa venda direta. O condomínio atrasado é meu?",
+      "en": "I bought from Caixa in a direct sale. Are the overdue condo fees mine?",
+      "ru": "Я купил у Caixa на прямой продаже. Просроченные взносы кондоминиума — мои?"
+     },
+     "a": {
+      "pt": "Pelo Código Civil, quem adquire a unidade responde pelos débitos com o condomínio ([art. 1.345](cc)). Se o vendedor assume alguma parte, isso está no edital ou nas regras da venda; leia antes de propor, não depois.",
+      "en": "Under the Civil Code, whoever acquires the unit answers for its debts to the condominium ([art. 1,345](cc)). If the seller takes on any part, it is in the edital or the sale rules; read them before making an offer, not after.",
+      "ru": "По Гражданскому кодексу приобретатель квартиры отвечает по её долгам перед кондоминиумом ([ст. 1.345](cc)). Если продавец берёт часть на себя, это написано в edital или правилах продажи; читайте до предложения, а не после."
+     }
+    },
+    {
+     "q": {
+      "pt": "O lance mínimo do Leilão SFI já inclui o condomínio. Então está pago?",
+      "en": "The Leilão SFI minimum bid already includes condo fees. So are they paid?",
+      "ru": "Минимальная ставка Leilão SFI уже включает кондоминиум. Значит, он оплачен?"
+     },
+     "a": {
+      "pt": "Não necessariamente. A [Lei 9.514](lei-9514) usa a dívida, os tributos e o condomínio para fixar o mínimo do segundo leilão (art. 27, § 2º), e o credor pode aceitar menos, desde que seja pelo menos metade da avaliação. Peça a posição de débitos ao condomínio.",
+      "en": "Not necessarily. [Law 9,514](lei-9514) uses the debt, taxes and condo fees to set the second auction's minimum (art. 27, § 2), and the lender may accept less, as long as it is at least half the appraisal. Ask the condominium for its statement of debts.",
+      "ru": "Не обязательно. [Закон 9.514](lei-9514) использует долг, налоги и кондоминиум, чтобы установить минимум вторых торгов (ст. 27, § 2), а кредитор может принять меньше — не ниже половины оценки. Запросите справку о долгах у кондоминиума."
+     }
+    },
+    {
+     "q": {
+      "pt": "Onde vejo se um lote é judicial?",
+      "en": "Where do I see whether a lot is a court auction?",
+      "ru": "Где видно, что лот — судебный?"
+     },
+     "a": {
+      "pt": "Na página de cada lote, o campo “leilão” diz “judicial” ou “banco”. A tabela no início deste guia mostra quantos lotes judiciais há em cada cidade.",
+      "en": "On each lot page, the “auction” field says “court” or “bank”. The table at the start of this guide shows how many court lots each city has.",
+      "ru": "На странице каждого лота поле «торги» говорит «судебные» или «банк». Таблица в начале гида показывает, сколько судебных лотов в каждом городе."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "id": "ctn",
+     "label": {
+      "pt": "Código Tributário Nacional (Lei nº 5.172/1966), art. 130 — Planalto",
+      "en": "National Tax Code (Law 5,172/1966), art. 130 — Planalto",
+      "ru": "Национальный налоговый кодекс (Закон № 5.172/1966), ст. 130 — Planalto"
+     },
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l5172compilado.htm",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "cpc",
+     "label": {
+      "pt": "Código de Processo Civil (Lei nº 13.105/2015), arts. 886, 892, 901, 903 e 908 — Planalto",
+      "en": "Code of Civil Procedure (Law 13,105/2015), arts. 886, 892, 901, 903 and 908 — Planalto",
+      "ru": "Гражданский процессуальный кодекс (Закон № 13.105/2015), ст. 886, 892, 901, 903 и 908 — Planalto"
+     },
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "cc",
+     "label": {
+      "pt": "Código Civil (Lei nº 10.406/2002), art. 1.345 — Planalto",
+      "en": "Civil Code (Law 10,406/2002), art. 1,345 — Planalto",
+      "ru": "Гражданский кодекс (Закон № 10.406/2002), ст. 1.345 — Planalto"
+     },
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "lei-9514",
+     "label": {
+      "pt": "Lei nº 9.514/1997 (Sistema de Financiamento Imobiliário e alienação fiduciária), texto compilado — Planalto",
+      "en": "Law 9,514/1997 (Real Estate Financing System and fiduciary sale), consolidated text — Planalto",
+      "ru": "Закон № 9.514/1997 (система ипотечного финансирования и фидуциарное отчуждение), сводный текст — Planalto"
+     },
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "stj-1134",
+     "label": {
+      "pt": "STJ, Tema Repetitivo 1134 (REsp 1.914.902/SP e outros), julgado em 9/10/2024",
+      "en": "STJ, Repetitive Theme 1134 (REsp 1,914,902/SP and others), decided on 9 Oct 2024",
+      "ru": "STJ, повторяющаяся тема 1134 (REsp 1.914.902/SP и др.), решение от 09.10.2024"
+     },
+     "url": "https://processo.stj.jus.br/repetitivos/temas_repetitivos/pesquisa.jsp?novaConsulta=true&tipo_pesquisa=T&cod_tema_inicial=1134&cod_tema_final=1134",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "stj-2186003",
+     "label": {
+      "pt": "STJ, Terceira Turma, AgInt nos EDcl no REsp 2.186.003/SP, publicado em 27/08/2026 — inteiro teor",
+      "en": "STJ, Third Panel, AgInt nos EDcl no REsp 2,186,003/SP, published on 27 Aug 2026 — full text",
+      "ru": "STJ, Третья коллегия, AgInt nos EDcl no REsp 2.186.003/SP, опубликовано 27.08.2026 — полный текст"
+     },
+     "url": "https://scon.stj.jus.br/SCON/GetInteiroTeorDoAcordao?dt_publicacao=27%2F08%2F2026&num_registro=202404548430",
+     "observed_at": "2026-12-26"
+    }
+   ]
+  },
+  {
+   "id": "ocupado",
+   "slug": "imovel-ocupado-em-leilao",
+   "reviewed_at": "2026-12-26",
+   "title": {
+    "pt": "Imóvel ocupado em leilão: desocupação, prazos e custos",
+    "en": "Occupied property at auction: eviction, deadlines and costs",
+    "ru": "Занятый объект с торгов: выселение, сроки и расходы"
+   },
+   "description": {
+    "pt": "Comprou ou vai comprar imóvel ocupado em leilão? Os caminhos da lei para a desocupação no leilão judicial, na Lei 9.514 e com inquilino, com prazos e fontes.",
+    "en": "Buying an occupied auction property? The legal routes to vacant possession at court auctions, under Law 9,514 and with a tenant, with deadlines and sources.",
+    "ru": "Купили или собираетесь купить занятый объект с торгов? Законные пути выселения при судебных торгах, по Закону 9.514 и при арендаторе — со сроками и источниками."
+   },
+   "h1": {
+    "pt": "Imóvel ocupado em leilão: o que fazer",
+    "en": "Occupied auction property: what to do",
+    "ru": "Занятый объект с торгов: что делать"
+   },
+   "lede": {
+    "pt": "Um imóvel de leilão pode ser vendido com alguém morando dentro: o antigo dono, um inquilino ou outra pessoa. A lei dá caminhos diferentes para a desocupação conforme o tipo de venda e quem ocupa. Este guia mostra cada caminho, os prazos que a lei fixa e o que ela não fixa.",
+    "en": "An auction property can be sold with someone living in it: the former owner, a tenant or someone else. The law offers different routes to vacant possession depending on the kind of sale and on who the occupant is. This guide shows each route, the deadlines the law sets and what it does not set.",
+    "ru": "Объект с торгов может продаваться вместе с теми, кто в нём живёт: прежним владельцем, арендатором или кем-то ещё. Закон даёт разные пути выселения в зависимости от вида продажи и от того, кто занимает объект. Этот гид показывает каждый путь, сроки, которые закон устанавливает, и то, чего он не устанавливает."
+   },
+   "teaser": {
+    "pt": "Leilão judicial, Lei 9.514 ou inquilino: o caminho de cada caso e os prazos que a lei fixa.",
+    "en": "Court auction, Law 9,514 or a tenant: the route for each case and the deadlines the law sets.",
+    "ru": "Судебные торги, Закон 9.514 или арендатор: путь в каждом случае и сроки, которые даёт закон."
+   },
+   "sections": [
+    {
+     "h2": {
+      "pt": "Antes do lance: dá para saber se está ocupado?",
+      "en": "Before bidding: can you tell whether it is occupied?",
+      "ru": "До ставки: можно ли узнать, занят ли объект?"
+     },
+     "block": "sale_forms",
+     "body": {
+      "pt": [
+       "A lista da Caixa não tem coluna de ocupação: traz preço, avaliação, desconto, financiamento, descrição e modalidade ([lista de imóveis da Caixa](caixa-lista)). A situação de ocupação, quando informada, está na página do imóvel e no edital. Por isso também não temos esse dado nos nossos números.",
+       "O que ajuda: ver o imóvel por fora, conversar com a portaria ou o síndico, ler o edital e a matrícula. Num leilão judicial, consulte também o processo.",
+       "Na lista da Caixa em {list_date} havia {caixa_n} imóveis nas nossas cidades, e o catálogo tinha {jud_n} lotes de leilão judicial. O caminho da desocupação é diferente nos dois casos, por isso a tabela separa as origens."
+      ],
+      "en": [
+       "Caixa's list has no occupancy column: it carries price, appraisal, discount, financing, description and sale type ([Caixa property list](caixa-lista)). Occupancy, where stated, is on the property page and in the edital. That is also why our figures do not include it.",
+       "What helps: look at the property from outside, talk to the doorman or the building manager, read the edital and the matrícula. At a court auction, also look at the lawsuit.",
+       "In the Caixa list on {list_date} there were {caixa_n} properties in our cities, and the catalogue held {jud_n} court-auction lots. The route to vacant possession differs between the two, so the table separates the sources."
+      ],
+      "ru": [
+       "В списке Caixa нет колонки о занятости: в нём цена, оценка, скидка, финансирование, описание и форма продажи ([список объектов Caixa](caixa-lista)). Сведения о занятости, если они есть, — на странице объекта и в edital. Поэтому их нет и в наших цифрах.",
+       "Что помогает: посмотреть объект снаружи, поговорить с консьержем или управляющим, прочитать edital и matrícula. На судебных торгах посмотрите и материалы дела.",
+       "В списке Caixa на {list_date} в наших городах было {caixa_n} объектов, а в каталоге — {jud_n} лотов судебных торгов. Путь к выселению в этих двух случаях разный, поэтому таблица разделяет источники."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "Leilão judicial: carta de arrematação e imissão na posse",
+      "en": "Court auction: certificate of sale and order of possession",
+      "ru": "Судебные торги: свидетельство о покупке и ввод во владение"
+     },
+     "body": {
+      "pt": [
+       "No leilão judicial, a arrematação consta de um auto. Depois do depósito do preço (ou das garantias), do pagamento da comissão do leiloeiro e das demais despesas, o juízo expede a carta de arrematação com o mandado de imissão na posse ([CPC, art. 901, § 1º](cpc)). É esse mandado que põe o arrematante na posse quando o ocupante não sai por conta própria.",
+       "Assinado o auto pelo juiz, pelo arrematante e pelo leiloeiro, a arrematação é considerada “perfeita, acabada e irretratável”, ainda que depois sejam julgados procedentes os embargos do executado ou a ação autônoma prevista no mesmo artigo; nesse caso, fica assegurada a reparação dos prejuízos ([CPC, art. 903](cpc)). Quer dizer: em regra, um recurso do antigo dono não desfaz a compra.",
+       "O art. 901 não fixa prazo em dias para a desocupação. O tempo depende do juízo, do cumprimento do mandado e de eventuais recursos, e não temos dados confiáveis sobre ele. Conte esse tempo, e o advogado, na sua conta."
+      ],
+      "en": [
+       "At a court auction, the purchase is recorded in a formal record (auto). Once the price is deposited (or guarantees given) and the auctioneer's commission and other expenses are paid, the court issues the certificate of sale (carta de arrematação) with the order of possession ([CPC, art. 901, § 1](cpc)). That order is what puts the buyer in possession when the occupant does not leave on their own.",
+       "Once the record is signed by the judge, the buyer and the auctioneer, the sale is deemed “perfect, finished and irrevocable”, even if the debtor's objections or the separate action provided for in the same article are later upheld; in that case, compensation for the losses is assured ([CPC, art. 903](cpc)). In other words: as a rule, an appeal by the former owner does not undo the purchase.",
+       "Art. 901 sets no deadline in days for vacating. The time depends on the court, on carrying out the order and on any appeals, and we have no reliable data on it. Count that time, and the lawyer, in your sum."
+      ],
+      "ru": [
+       "На судебных торгах покупка оформляется актом (auto). После внесения цены (или предоставления гарантий), оплаты комиссии аукциониста и прочих расходов суд выдаёт свидетельство о покупке (carta de arrematação) вместе с приказом о вводе во владение ([CPC, ст. 901, § 1](cpc)). Именно этот приказ вводит покупателя во владение, если занимающий объект не уходит сам.",
+       "После подписания акта судьёй, покупателем и аукционистом покупка считается «совершённой, завершённой и безотзывной», даже если позже будут удовлетворены возражения должника или самостоятельный иск, предусмотренный той же статьёй; в этом случае гарантируется возмещение убытков ([CPC, ст. 903](cpc)). То есть, как правило, жалоба прежнего владельца покупку не отменяет.",
+       "Статья 901 не устанавливает срок выселения в днях. Время зависит от суда, исполнения приказа и возможных жалоб, и надёжных данных о нём у нас нет. Закладывайте это время — и юриста — в свой расчёт."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "Leilão SFI (Lei 9.514): reintegração liminar e 60 dias para desocupar",
+      "en": "Leilão SFI (Law 9,514): injunction for possession and 60 days to vacate",
+      "ru": "Leilão SFI (Закон 9.514): срочное восстановление владения и 60 дней на выезд"
+     },
+     "body": {
+      "pt": [
+       "Nos imóveis com alienação fiduciária, a [Lei 9.514](lei-9514) assegura ao credor, a seus cessionários e sucessores — inclusive a quem compra no leilão público dos arts. 26-A, 27 e 27-A — a reintegração na posse, concedida liminarmente, para desocupação em 60 dias, desde que comprovada a consolidação da propriedade (art. 30).",
+       "Depois da arrematação, as ações que discutem o contrato ou o procedimento de cobrança e leilão não impedem a reintegração e se resolvem em perdas e danos; a exceção é a falta de notificação do devedor (art. 30, parágrafo único). A reintegração é pedida em juízo: os 60 dias são o prazo de desocupação que a liminar concede, e o tempo até o juiz decidir corre à parte.",
+       "Enquanto o antigo devedor ocupa o imóvel, a lei prevê uma taxa de ocupação de 1% ao mês sobre o valor do imóvel fixado no contrato (ou sobre a base do ITBI, se for maior), devida ao credor ou a seu sucessor desde a consolidação da propriedade até a imissão na posse (art. 37-A). Quem pode cobrá-la no seu caso, e como, é pergunta para o advogado.",
+       "Se você comprou da Caixa numa venda direta, depois dos leilões, o art. 30 não menciona esse caso expressamente: fala do credor, de seus cessionários e sucessores e de quem compra no leilão. Confirme com um advogado qual ação cabe e leia o que o edital diz sobre desocupação."
+      ],
+      "en": [
+       "For properties under fiduciary sale, [Law 9,514](lei-9514) grants the lender, its assignees and successors — including whoever buys at the public auction of arts. 26-A, 27 and 27-A — repossession granted by injunction, with 60 days to vacate, provided the consolidation of ownership is proven (art. 30).",
+       "After the auction, lawsuits disputing the contract or the collection and auction procedure do not block repossession and are settled in damages; the exception is a failure to notify the debtor (art. 30, sole paragraph). Repossession is requested in court: the 60 days are the period to vacate that the injunction grants, and the time until the judge decides runs separately.",
+       "While the former borrower occupies the property, the law provides for an occupancy fee of 1% a month on the property value set in the contract (or on the ITBI base, if higher), owed to the lender or its successor from the consolidation of ownership until possession is taken (art. 37-A). Who can collect it in your case, and how, is a question for the lawyer.",
+       "If you bought from Caixa in a direct sale, after the auctions, art. 30 does not mention that case expressly: it speaks of the lender, its assignees and successors and whoever buys at the auction. Check with a lawyer which action applies and read what the edital says about vacating."
+      ],
+      "ru": [
+       "Для объектов под фидуциарным отчуждением [Закон 9.514](lei-9514) гарантирует кредитору, его цессионариям и правопреемникам — в том числе тому, кто купил на публичных торгах по ст. 26-A, 27 и 27-A, — восстановление владения, предоставляемое в срочном порядке (liminar), с 60 днями на выезд, если подтверждена консолидация собственности (ст. 30).",
+       "После торгов иски, оспаривающие договор или процедуру взыскания и торгов, не препятствуют восстановлению владения и разрешаются возмещением убытков; исключение — отсутствие уведомления должника (ст. 30, единственный параграф). Восстановления владения добиваются через суд: 60 дней — это срок на выезд, который даёт срочное решение, а время до решения судьи идёт отдельно.",
+       "Пока прежний заёмщик занимает объект, закон предусматривает плату за пользование в размере 1% в месяц от стоимости объекта по договору (или от базы ITBI, если она выше) в пользу кредитора или его правопреемника — с консолидации собственности до ввода во владение (ст. 37-A). Кто может взыскать её в вашем случае и как — вопрос к юристу.",
+       "Если вы купили у Caixa на прямой продаже, уже после торгов, ст. 30 прямо этот случай не упоминает: она говорит о кредиторе, его цессионариях и правопреемниках и о покупателе на торгах. Уточните у юриста, какой иск подходит, и прочитайте, что edital говорит о выселении."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "Se quem ocupa é um inquilino",
+      "en": "If the occupant is a tenant",
+      "ru": "Если в объекте живёт арендатор"
+     },
+     "body": {
+      "pt": [
+       "A Lei do Inquilinato permite a quem adquire um imóvel alugado denunciar o contrato, com 90 dias para a desocupação, salvo se a locação for por prazo determinado, tiver cláusula de vigência em caso de alienação e estiver averbada na matrícula ([Lei 8.245, art. 8º](lei-8245)). A denúncia tem de ser feita em até 90 dias do registro da compra; depois disso, presume-se que você concordou em manter a locação (art. 8º, § 2º).",
+       "Nos imóveis com alienação fiduciária há regra própria: se o imóvel estiver locado, a locação pode ser denunciada com 30 dias para desocupação, salvo se o credor tiver concordado com ela por escrito; a denúncia deve ser feita em até 90 dias da consolidação, e essa condição precisa constar de cláusula destacada no contrato ([Lei 9.514, art. 27, § 7º](lei-9514))."
+      ],
+      "en": [
+       "The Tenancy Law lets whoever acquires a rented property terminate the lease with 90 days to vacate, unless the lease is for a fixed term, has a clause keeping it in force on sale and is annotated on the matrícula ([Law 8,245, art. 8](lei-8245)). Notice must be given within 90 days of registering the purchase; after that, you are presumed to have agreed to keep the lease (art. 8, § 2).",
+       "Properties under fiduciary sale have their own rule: if the property is rented, the lease may be terminated with 30 days to vacate, unless the lender agreed to it in writing; notice must be given within 90 days of the consolidation, and that condition must appear in a highlighted clause of the contract ([Law 9,514, art. 27, § 7](lei-9514))."
+      ],
+      "ru": [
+       "Закон об аренде позволяет тому, кто приобрёл сданный объект, расторгнуть договор с 90 днями на выезд, если только аренда не заключена на определённый срок, не содержит условия о сохранении при продаже и не внесена в matrícula ([Закон 8.245, ст. 8](lei-8245)). Уведомление нужно направить в течение 90 дней с регистрации покупки; после этого считается, что вы согласились сохранить аренду (ст. 8, § 2).",
+       "Для объектов под фидуциарным отчуждением есть особое правило: если объект сдан, аренду можно расторгнуть с 30 днями на выезд, если кредитор не дал на неё письменного согласия; уведомление должно быть сделано в течение 90 дней с консолидации, а это условие должно быть выделено отдельным пунктом договора ([Закон 9.514, ст. 27, § 7](lei-9514))."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "Quanto tempo e quanto custa",
+      "en": "How long and how much",
+      "ru": "Сколько времени и сколько денег"
+     },
+     "body": {
+      "pt": [
+       "A lei fixa poucos números: 60 dias para desocupar na liminar da Lei 9.514; 90 dias para o inquilino, ou 30 no caso do art. 27, § 7º; 1% ao mês de taxa de ocupação. O resto — tempo até a decisão, recursos, honorários, custas, uma eventual ajuda de mudança negociada — não tem número fixo, e não temos dados confiáveis sobre isso.",
+       "Trate a ocupação como um risco com preço. Em São Paulo, a arrematação mediana saiu {study_median} abaixo dos vizinhos do mesmo prédio ([veja o estudo](@study)); esse desconto pode refletir ocupação, dívidas e estado do imóvel, que não medimos separadamente.",
+       "Na conta, some ao custo de entrada uma reserva para o advogado e para os meses sem uso do imóvel, e compare com o preço real estimado na página do lote. Se a margem some com essa reserva, o lote não é barato."
+      ],
+      "en": [
+       "The law sets few numbers: 60 days to vacate under the Law 9,514 injunction; 90 days for a tenant, or 30 in the case of art. 27, § 7; a 1% monthly occupancy fee. The rest — time until a decision, appeals, fees, court costs, any negotiated moving help — has no fixed figure, and we have no reliable data on it.",
+       "Treat occupancy as a risk with a price. In São Paulo the median auction purchase came in {study_median} below the neighbours in the same building ([see the study](@study)); that discount may reflect occupancy, debts and the property's condition, which we do not measure separately.",
+       "In your sum, add to the entry cost a reserve for the lawyer and for the months without use of the property, and compare with the estimated real price on the lot page. If the margin vanishes with that reserve, the lot is not cheap."
+      ],
+      "ru": [
+       "Закон устанавливает немного цифр: 60 дней на выезд по срочному решению Закона 9.514; 90 дней для арендатора или 30 в случае ст. 27, § 7; плата за пользование 1% в месяц. Остальное — время до решения, жалобы, гонорары, судебные расходы, возможная договорная помощь с переездом — фиксированной цифры не имеет, и надёжных данных об этом у нас нет.",
+       "Относитесь к занятости как к риску, у которого есть цена. В Сан-Паулу медианная покупка на аукционе прошла на {study_median} дешевле соседей по дому ([см. исследование](@study)); в этой скидке могут отражаться занятость, долги и состояние объекта, которые мы отдельно не измеряем.",
+       "В расчёте прибавьте к стоимости входа резерв на юриста и на месяцы, когда объектом нельзя пользоваться, и сравните с оценкой реальной цены на странице лота. Если с таким резервом запас исчезает, лот не дешёв."
+      ]
+     }
+    },
+    {
+     "h2": {
+      "pt": "Checklist para imóvel ocupado",
+      "en": "Checklist for an occupied property",
+      "ru": "Чек-лист для занятого объекта"
+     },
+     "steps": true,
+     "body": {
+      "pt": [
+       "Confirme no edital e na página do imóvel se ele está ocupado e quem responde pela desocupação.",
+       "Identifique o tipo de venda: leilão judicial, Leilão SFI (Lei 9.514) ou venda direta do banco. O caminho legal muda.",
+       "Descubra quem ocupa: o antigo dono, um inquilino com contrato ou outra pessoa.",
+       "Se o ocupante não sair por acordo, o caminho é o mandado de imissão na posse, no leilão judicial ([CPC, art. 901](cpc)), ou a reintegração liminar, na Lei 9.514 ([art. 30](lei-9514)) — sempre por decisão do juiz.",
+       "Tente um acordo de saída com prazo por escrito; pode sair mais rápido e mais barato que a ação.",
+       "Reserve dinheiro e tempo para a desocupação antes de definir o lance."
+      ],
+      "en": [
+       "Confirm in the edital and on the property page whether it is occupied and who is responsible for vacating it.",
+       "Identify the kind of sale: court auction, Leilão SFI (Law 9,514) or the bank's direct sale. The legal route changes.",
+       "Find out who the occupant is: the former owner, a tenant with a lease or someone else.",
+       "If the occupant will not leave by agreement, the route is the order of possession at a court auction ([CPC, art. 901](cpc)) or the repossession injunction under Law 9,514 ([art. 30](lei-9514)) — always by a judge's decision.",
+       "Try a written exit agreement with a deadline; it can be faster and cheaper than a lawsuit.",
+       "Set aside money and time for vacating before deciding your bid."
+      ],
+      "ru": [
+       "Проверьте в edital и на странице объекта, занят ли он и кто отвечает за выселение.",
+       "Определите вид продажи: судебные торги, Leilão SFI (Закон 9.514) или прямая продажа банком. От этого зависит законный путь.",
+       "Выясните, кто живёт в объекте: прежний владелец, арендатор по договору или кто-то другой.",
+       "Если жилец не уходит по договорённости, путь — приказ о вводе во владение на судебных торгах ([CPC, ст. 901](cpc)) или срочное восстановление владения по Закону 9.514 ([ст. 30](lei-9514)), всегда по решению судьи.",
+       "Попробуйте письменно договориться о выезде со сроком; это может быть быстрее и дешевле иска.",
+       "Заложите деньги и время на выселение до того, как определите ставку."
+      ]
+     }
+    }
+   ],
+   "faq": [
+    {
+     "q": {
+      "pt": "Em quanto tempo consigo a posse num Leilão SFI?",
+      "en": "How soon do I get possession after a Leilão SFI?",
+      "ru": "Как скоро я получу владение после Leilão SFI?"
+     },
+     "a": {
+      "pt": "A lei dá 60 dias para desocupar a partir da liminar de reintegração ([Lei 9.514, art. 30](lei-9514)). O tempo até a liminar depende do juízo; a lei não o fixa.",
+      "en": "The law gives 60 days to vacate from the repossession injunction ([Law 9,514, art. 30](lei-9514)). The time until the injunction depends on the court; the law does not set it.",
+      "ru": "Закон даёт 60 дней на выезд с момента срочного решения о восстановлении владения ([Закон 9.514, ст. 30](lei-9514)). Время до такого решения зависит от суда; закон его не устанавливает."
+     }
+    },
+    {
+     "q": {
+      "pt": "Quem paga as contas do imóvel enquanto o antigo dono está lá?",
+      "en": "Who pays the property's bills while the former owner is there?",
+      "ru": "Кто платит по счетам объекта, пока там живёт прежний владелец?"
+     },
+     "a": {
+      "pt": "Na alienação fiduciária, o antigo devedor responde por impostos, taxas e condomínio até o credor ser imitido na posse, e deve taxa de ocupação de 1% ao mês ([Lei 9.514, arts. 27, § 8º, e 37-A](lei-9514)). A dívida de condomínio, porém, acompanha a unidade ([Código Civil, art. 1.345](cc)); veja o [guia sobre dívidas](@dividas).",
+      "en": "Under fiduciary sale, the former borrower answers for taxes, fees and condo charges until the lender takes possession, and owes a 1% monthly occupancy fee ([Law 9,514, arts. 27, § 8, and 37-A](lei-9514)). Condo debt, however, follows the unit ([Civil Code, art. 1,345](cc)); see the [guide to debts](@dividas).",
+      "ru": "При фидуциарном отчуждении прежний заёмщик отвечает за налоги, сборы и кондоминиум до вступления кредитора во владение и должен платить 1% в месяц за пользование ([Закон 9.514, ст. 27, § 8, и 37-A](lei-9514)). Но долг перед кондоминиумом следует за квартирой ([Гражданский кодекс, ст. 1.345](cc)); см. [гид о долгах](@dividas)."
+     }
+    },
+    {
+     "q": {
+      "pt": "O inquilino tem de sair quando eu compro?",
+      "en": "Does the tenant have to leave when I buy?",
+      "ru": "Обязан ли арендатор съехать, когда я покупаю?"
+     },
+     "a": {
+      "pt": "Você pode denunciar a locação com 90 dias para desocupação, salvo contrato por prazo determinado com cláusula de vigência averbada na matrícula, e precisa fazê-lo em até 90 dias do registro da compra ([Lei 8.245, art. 8º](lei-8245)).",
+      "en": "You may terminate the lease with 90 days to vacate, unless it is a fixed-term lease with a continuation clause annotated on the matrícula, and you must do so within 90 days of registering the purchase ([Law 8,245, art. 8](lei-8245)).",
+      "ru": "Вы можете расторгнуть аренду с 90 днями на выезд, если это не срочный договор с условием о сохранении, внесённым в matrícula, и сделать это нужно в течение 90 дней с регистрации покупки ([Закон 8.245, ст. 8](lei-8245))."
+     }
+    },
+    {
+     "q": {
+      "pt": "O antigo dono pode desfazer a arrematação judicial com um recurso?",
+      "en": "Can the former owner undo a court-auction purchase with an appeal?",
+      "ru": "Может ли прежний владелец отменить покупку на судебных торгах жалобой?"
+     },
+     "a": {
+      "pt": "Em regra, não: assinado o auto, a arrematação é irretratável mesmo que os embargos do executado sejam julgados procedentes, e fica assegurada a reparação dos prejuízos ([CPC, art. 903](cpc)).",
+      "en": "As a rule, no: once the record is signed, the purchase is irrevocable even if the debtor's objections are upheld, and compensation for losses is assured ([CPC, art. 903](cpc)).",
+      "ru": "Как правило, нет: после подписания акта покупка безотзывна, даже если возражения должника удовлетворены, а возмещение убытков гарантируется ([CPC, ст. 903](cpc))."
+     }
+    },
+    {
+     "q": {
+      "pt": "Posso trocar a fechadura e entrar?",
+      "en": "Can I change the lock and move in?",
+      "ru": "Можно ли сменить замок и въехать?"
+     },
+     "a": {
+      "pt": "A lei prevê decisão judicial para tirar quem não sai por acordo: o mandado de imissão no leilão judicial ([CPC, art. 901, § 1º](cpc)) ou a reintegração na Lei 9.514 ([art. 30](lei-9514)). Fale com um advogado antes de qualquer passo por conta própria.",
+      "en": "The law provides a court decision to remove someone who will not leave by agreement: the order of possession at a court auction ([CPC, art. 901, § 1](cpc)) or repossession under Law 9,514 ([art. 30](lei-9514)). Talk to a lawyer before taking any step on your own.",
+      "ru": "Закон предусматривает решение суда, чтобы выселить того, кто не уходит по договорённости: приказ о вводе во владение на судебных торгах ([CPC, ст. 901, § 1](cpc)) или восстановление владения по Закону 9.514 ([ст. 30](lei-9514)). Поговорите с юристом, прежде чем что-либо делать самостоятельно."
+     }
+    }
+   ],
+   "sources": [
+    {
+     "id": "cpc",
+     "label": {
+      "pt": "Código de Processo Civil (Lei nº 13.105/2015), arts. 886, 892, 901, 903 e 908 — Planalto",
+      "en": "Code of Civil Procedure (Law 13,105/2015), arts. 886, 892, 901, 903 and 908 — Planalto",
+      "ru": "Гражданский процессуальный кодекс (Закон № 13.105/2015), ст. 886, 892, 901, 903 и 908 — Planalto"
+     },
+     "url": "https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13105.htm",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "lei-9514",
+     "label": {
+      "pt": "Lei nº 9.514/1997 (Sistema de Financiamento Imobiliário e alienação fiduciária), texto compilado — Planalto",
+      "en": "Law 9,514/1997 (Real Estate Financing System and fiduciary sale), consolidated text — Planalto",
+      "ru": "Закон № 9.514/1997 (система ипотечного финансирования и фидуциарное отчуждение), сводный текст — Planalto"
+     },
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l9514.htm",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "lei-8245",
+     "label": {
+      "pt": "Lei do Inquilinato (Lei nº 8.245/1991), art. 8º — Planalto",
+      "en": "Tenancy Law (Law 8,245/1991), art. 8 — Planalto",
+      "ru": "Закон об аренде жилья (Закон № 8.245/1991), ст. 8 — Planalto"
+     },
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/l8245.htm",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "cc",
+     "label": {
+      "pt": "Código Civil (Lei nº 10.406/2002), art. 1.345 — Planalto",
+      "en": "Civil Code (Law 10,406/2002), art. 1,345 — Planalto",
+      "ru": "Гражданский кодекс (Закон № 10.406/2002), ст. 1.345 — Planalto"
+     },
+     "url": "https://www.planalto.gov.br/ccivil_03/leis/2002/l10406compilada.htm",
+     "observed_at": "2026-12-26"
+    },
+    {
+     "id": "caixa-lista",
+     "label": {
+      "pt": "Lista de imóveis da Caixa, arquivo CSV por estado (exemplo: RJ)",
+      "en": "Caixa property list, one CSV file per state (example: RJ)",
+      "ru": "Список объектов Caixa, CSV-файл по штату (пример: RJ)"
+     },
+     "url": "https://venda-imoveis.caixa.gov.br/listaweb/Lista_imoveis_RJ.csv",
+     "observed_at": "2026-08-24"
+    }
+   ]
+  }
+ ]
+}
